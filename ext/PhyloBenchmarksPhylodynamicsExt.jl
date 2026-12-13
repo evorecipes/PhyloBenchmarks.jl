@@ -32,7 +32,7 @@ function PhyloBenchmarks.load_mgp_tree(id::AbstractString)
     ds.mgp_newick === nothing &&
         throw(ArgumentError("Dataset \"$id\" does not bundle a tree_mgp.nwk file."))
     t0 = Float64(get(ds.metadata, "root_t", 0.0))
-    return Phylodynamics.mgp_tree(ds.mgp_newick; t0 = t0)
+    return Phylodynamics.parse_mgp_newick(ds.mgp_newick; t0 = t0)
 end
 
 end # module PhyloBenchmarksPhylodynamicsExt
