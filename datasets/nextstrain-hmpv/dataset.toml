@@ -1,0 +1,29 @@
+id = "nextstrain-hmpv"
+name = "Human metapneumovirus A"
+pathogen = "Human Metapneumovirus A"
+category = "seasonal_endemic"
+region = "Global"
+tree_type = "dated"
+time_unit = "days"
+n_tips = 91
+n_demes = 1
+demes = ["I"]
+host_mode = "single"
+root_year = 2022.15
+max_tip_year = 2026.62
+span_years = 4.467
+t0_year = 2021.93
+root_t = 81.5786
+tf = 1713.15
+has_sequences = false
+has_mgp_tree = true
+suggested_model = "Seasonal SIRS (Sinusoidal beta)"
+notes = "2022-2026 HMPV-A multi-season clade"
+
+[deme_counts]
+I = 91
+
+[files]
+tree = "tree.nwk"
+tree_mgp = "tree_mgp.nwk"
+tips = "tips.csv"

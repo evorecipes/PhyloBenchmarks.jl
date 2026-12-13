@@ -1,0 +1,30 @@
+id = "nextstrain-lassa"
+name = "Lassa virus (S segment)"
+pathogen = "Lassa virus (S segment)"
+category = "zoonotic_spillover"
+region = "West Africa"
+tree_type = "dated"
+time_unit = "years"
+n_tips = 93
+n_demes = 2
+demes = ["Ih", "Ir"]
+host_mode = "res_human"
+root_year = 1958.45
+max_tip_year = 2023.58
+span_years = 65.131
+t0_year = 1955.84
+root_t = 2.6052
+tf = 67.7362
+has_sequences = false
+has_mgp_tree = true
+suggested_model = "2-Deme Rodent-Human Spillover"
+notes = "1958-2024 West Africa Lassa rodent-human clade"
+
+[deme_counts]
+Ih = 66
+Ir = 27
+
+[files]
+tree = "tree.nwk"
+tree_mgp = "tree_mgp.nwk"
+tips = "tips.csv"

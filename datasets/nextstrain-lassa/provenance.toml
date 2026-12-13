@@ -1,0 +1,14 @@
+source_name = "Nextstrain"
+source_title = "Real-time tracking of Lassa virus evolution"
+source_url = "https://nextstrain.org/lassa/s"
+api_url = "https://nextstrain.org/charon/getDataset?prefix=lassa/s"
+nextstrain_prefix = "lassa/s"
+focal_node = "NODE_0000102"
+upstream_updated = "2026-11-05"
+fetch_date = "2026-12-12"
+clock_dated_locally = false
+citations = ["Hadfield J, Megill C, Bell SM, et al. (2018). Nextstrain: real-time tracking of pathogen evolution. Bioinformatics 34(23):4121-4123."]
+dois = ["10.1093/bioinformatics/bty407"]
+license = "Open-access Nextstrain public Auspice build (CC-BY-4.0 / public domain sequences; see upstream Nextstrain page for individual sequence contributor attributions)"
+processing_steps = ["Downloaded public Nextstrain Auspice JSON from https://nextstrain.org/charon/getDataset?prefix=lassa/s.", "Extracted focal clade rooted at NODE_0000102 (93 tips) with strictly positive binary branch lengths in years.", "Retained upstream TreeTime calendar dating from Nextstrain Auspice build.", "Exported standardized tree.nwk, PhyloPOMP-annotated tree_mgp.nwk, and tips.csv."]
+caveats = "Downsampled/focal clade extracted for rapid phylodynamic benchmarking; full Nextstrain build had 835 tips."

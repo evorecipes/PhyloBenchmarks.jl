@@ -1,0 +1,30 @@
+id = "nextstrain-rabies"
+name = "Rabies virus"
+pathogen = "Rabies lyssavirus"
+category = "zoonotic_spillover"
+region = "Global"
+tree_type = "dated"
+time_unit = "years"
+n_tips = 141
+n_demes = 2
+demes = ["Ih", "Ir"]
+host_mode = "res_human"
+root_year = 1845.53
+max_tip_year = 2026.11
+span_years = 180.58
+t0_year = 1838.31
+root_t = 7.2232
+tf = 187.803
+has_sequences = false
+has_mgp_tree = true
+suggested_model = "2-Deme Reservoir-Spillover"
+notes = "Cosmopolitan dog-to-human rabies clade (clock-dated)"
+
+[deme_counts]
+Ir = 115
+Ih = 26
+
+[files]
+tree = "tree.nwk"
+tree_mgp = "tree_mgp.nwk"
+tips = "tips.csv"

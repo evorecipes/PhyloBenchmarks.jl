@@ -1,0 +1,30 @@
+id = "nextstrain-nipah"
+name = "Nipah virus"
+pathogen = "Nipah virus"
+category = "zoonotic_spillover"
+region = "South & Southeast Asia"
+tree_type = "dated"
+time_unit = "years"
+n_tips = 96
+n_demes = 2
+demes = ["Ih", "Ir"]
+host_mode = "res_human"
+root_year = 1935.28
+max_tip_year = 2026.08
+span_years = 90.797
+t0_year = 1931.65
+root_t = 3.6319
+tf = 94.4289
+has_sequences = false
+has_mgp_tree = true
+suggested_model = "2-Deme Bat-Human Spillover"
+notes = "2004-2026 Nipah clade Ia bat-human clade"
+
+[deme_counts]
+Ir = 23
+Ih = 73
+
+[files]
+tree = "tree.nwk"
+tree_mgp = "tree_mgp.nwk"
+tips = "tips.csv"

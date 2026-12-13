@@ -1,0 +1,26 @@
+id = "mers-cov-camel-human-dudas2018"
+name = "MERS-CoV Camel-to-Human Spillover ML Tree (Dudas et al. 2018)"
+pathogen = "Middle East Respiratory Syndrome Coronavirus (MERS-CoV)"
+category = "zoonotic_spillover"
+region = "Arabian Peninsula"
+tree_type = "substitution"
+time_unit = "substitutions_per_site"
+sequence_length_nt = 29364
+n_tips = 274
+n_demes = 2
+demes = ["camel", "human"]
+host_mode = "zoonotic_2host"
+min_tip_year = 2012.29
+max_tip_year = 2015.71
+has_sequences = false
+has_mgp_tree = false
+suggested_model = "Clock Dating (lsd_date / treedater_date) + One-Way Zoonotic Spillover SC"
+notes = "Unrooted IQ-TREE substitution-length phylogeny (29,364 nt coding region); ideal for benchmarking molecular clock dating and asymmetric camel -> human spillover inference."
+
+[deme_counts]
+camel = 100
+human = 174
+
+[files]
+tree = "tree.nwk"
+tips = "tips.csv"

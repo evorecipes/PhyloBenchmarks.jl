@@ -1,0 +1,29 @@
+id = "nextstrain-rsv"
+name = "RSV-A (3-year)"
+pathogen = "Respiratory Syncytial Virus A"
+category = "seasonal_endemic"
+region = "Global (3-year)"
+tree_type = "dated"
+time_unit = "days"
+n_tips = 174
+n_demes = 1
+demes = ["I"]
+host_mode = "single"
+root_year = 2022.17
+max_tip_year = 2026.38
+span_years = 4.211
+t0_year = 2021.96
+root_t = 76.9034
+tf = 1614.97
+has_sequences = false
+has_mgp_tree = true
+suggested_model = "Seasonal SIRS (Sinusoidal beta)"
+notes = "2022-2026 RSV-A multi-season clade"
+
+[deme_counts]
+I = 174
+
+[files]
+tree = "tree.nwk"
+tree_mgp = "tree_mgp.nwk"
+tips = "tips.csv"

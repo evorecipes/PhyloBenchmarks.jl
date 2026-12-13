@@ -1,0 +1,29 @@
+id = "nextstrain-ebola"
+name = "Ebola virus (2013-2016 West Africa)"
+pathogen = "Ebola virus (Zaire ebolavirus)"
+category = "acute_epidemic"
+region = "West Africa (2013-2016)"
+tree_type = "dated"
+time_unit = "days"
+n_tips = 187
+n_demes = 1
+demes = ["I"]
+host_mode = "single"
+root_year = 2014.66
+max_tip_year = 2015.58
+span_years = 0.919
+t0_year = 2014.63
+root_t = 13.4219
+tf = 348.969
+has_sequences = false
+has_mgp_tree = true
+suggested_model = "SEIR / Exponential-to-Logistic"
+notes = "2014-2015 West Africa Makona clade"
+
+[deme_counts]
+I = 187
+
+[files]
+tree = "tree.nwk"
+tree_mgp = "tree_mgp.nwk"
+tips = "tips.csv"

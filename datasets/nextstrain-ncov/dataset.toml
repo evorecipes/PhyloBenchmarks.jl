@@ -1,0 +1,29 @@
+id = "nextstrain-ncov"
+name = "SARS-CoV-2 (open global 6m)"
+pathogen = "SARS-CoV-2"
+category = "acute_epidemic"
+region = "Global (6-month focal clade)"
+tree_type = "dated"
+time_unit = "days"
+n_tips = 183
+n_demes = 1
+demes = ["I"]
+host_mode = "single"
+root_year = 2026.52
+max_tip_year = 2026.88
+span_years = 0.359
+t0_year = 2026.5
+root_t = 7.8675
+tf = 138.992
+has_sequences = false
+has_mgp_tree = true
+suggested_model = "SEIR / Skyline SIR"
+notes = "2026 SARS-CoV-2 rapid variant wave"
+
+[deme_counts]
+I = 183
+
+[files]
+tree = "tree.nwk"
+tree_mgp = "tree_mgp.nwk"
+tips = "tips.csv"

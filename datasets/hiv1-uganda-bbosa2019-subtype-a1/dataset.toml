@@ -1,0 +1,30 @@
+id = "hiv1-uganda-bbosa2019-subtype-a1"
+name = "Ugandan HIV-1 Subtype A1 Full Cohort (Bbosa et al. 2019, 295 pol sequences)"
+pathogen = "HIV-1 (pol protease + RT, 1,257 bp)"
+category = "structured_phylogeography"
+region = "Uganda (Lake Victoria & Rakai)"
+tree_type = "dated"
+time_unit = "years"
+n_tips = 295
+n_demes = 2
+demes = ["FC_JX", "MG_anon"]
+host_mode = "single"
+root_year = 1957.21
+max_tip_year = 2015.56
+span_years = 58.3454
+t0_year = 1957.21
+root_t = 0
+tf = 58.3454
+has_sequences = true
+has_mgp_tree = false
+suggested_model = "2-Deme Asymmetric Structured Coalescent (Volz 2012 :SC) vs. Mk2 DTA"
+notes = "All pure Subtype A1 HIV-1 pol sequences from Bbosa et al. (2019). Per original participant confidentiality policy, FC/GP cohort labels are only retained on JX4989* records while MG434786-MG435347 carry anonymized Uganda labels."
+
+[deme_counts]
+FC_JX = 16
+MG_anon = 279
+
+[files]
+tree = "tree.nwk"
+tips = "tips.csv"
+sequences = "sequences.fasta"

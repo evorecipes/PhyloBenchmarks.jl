@@ -1,0 +1,30 @@
+id = "nextstrain-wnv"
+name = "West Nile virus (North America)"
+pathogen = "West Nile virus"
+category = "zoonotic_spillover"
+region = "North America"
+tree_type = "dated"
+time_unit = "years"
+n_tips = 138
+n_demes = 2
+demes = ["Ih", "Iv"]
+host_mode = "bird_vec"
+root_year = 2002.66
+max_tip_year = 2017.8
+span_years = 15.141
+t0_year = 2002.05
+root_t = 0.6054
+tf = 15.7467
+has_sequences = false
+has_mgp_tree = true
+suggested_model = "2-Deme Reservoir-Spillover (Avian/Mosquito -> Human)"
+notes = "2003-2018 North America WNV bird-mosquito clade"
+
+[deme_counts]
+Ih = 100
+Iv = 38
+
+[files]
+tree = "tree.nwk"
+tree_mgp = "tree_mgp.nwk"
+tips = "tips.csv"

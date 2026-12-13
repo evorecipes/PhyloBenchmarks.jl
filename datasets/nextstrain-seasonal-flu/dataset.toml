@@ -1,0 +1,29 @@
+id = "nextstrain-seasonal-flu"
+name = "Seasonal influenza A/H3N2 (3-year)"
+pathogen = "Seasonal Influenza A/H3N2"
+category = "seasonal_endemic"
+region = "Global (3-year)"
+tree_type = "dated"
+time_unit = "days"
+n_tips = 181
+n_demes = 1
+demes = ["I"]
+host_mode = "single"
+root_year = 2023.78
+max_tip_year = 2025.81
+span_years = 2.028
+t0_year = 2023.68
+root_t = 37.0364
+tf = 777.763
+has_sequences = false
+has_mgp_tree = true
+suggested_model = "Seasonal SIRS (Sinusoidal beta)"
+notes = "2023-2025 Influenza A/H3N2 2a.3a.1 seasonal wave"
+
+[deme_counts]
+I = 181
+
+[files]
+tree = "tree.nwk"
+tree_mgp = "tree_mgp.nwk"
+tips = "tips.csv"

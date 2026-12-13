@@ -1,0 +1,82 @@
+# PhyloBenchmarks.jl
+
+[![CI](https://github.com/evorecipes/PhyloBenchmarks.jl/actions/workflows/CI.yml/badge.svg)](https://github.com/evorecipes/PhyloBenchmarks.jl/actions/workflows/CI.yml)
+[![Docs](https://github.com/evorecipes/PhyloBenchmarks.jl/actions/workflows/docs.yml/badge.svg)](https://evorecipes.github.io/PhyloBenchmarks.jl/)
+
+**Documentation & Vignettes:** [evorecipes.github.io/PhyloBenchmarks.jl](https://evorecipes.github.io/PhyloBenchmarks.jl/)
+
+`PhyloBenchmarks.jl` is a curated, standardized collection of **31 real-world empirical phylodynamic benchmark datasets** spanning acute epidemics, seasonal/endemic respiratory viruses, vector-borne arboviruses, zoonotic spillover interfaces, and structured source–sink phylogeography — complete with machine-readable metadata (`dataset.toml`), full provenance & licensing (`provenance.toml`), SHA-256 integrity checksums (`CHECKSUMS.sha256`), and executable vignettes.
+
+Core loading and checksum verification use **only Julia standard libraries** (`TOML`, `SHA`, `Printf`, `Dates`), with a lightweight package extension that integrates directly with [`Phylodynamics.jl`](https://github.com/evorecipes/Phylodynamics.jl) when both packages are loaded.
+
+## Quick Start
+
+```julia
+using Pkg
+Pkg.add(url = "https://github.com/evorecipes/PhyloBenchmarks.jl")
+
+using PhyloBenchmarks
+
+# Browse the 31 standardized datasets
+summarize_catalog()
+list_datasets(category = "zoonotic_spillover")
+list_datasets(min_demes = 2)
+
+# Inspect metadata and provenance
+dataset_info("hiv1-uganda-fc-gp-subtype-d")
+provenance("hiv1-uganda-fc-gp-subtype-d")
+
+# Load standardized tree, tip table, metadata, and provenance
+ds = load_dataset("nextstrain-ebola")
+
+# Verify SHA-256 checksums across all 31 datasets
+verify_checksums()
+```
+
+### Direct Integration with `Phylodynamics.jl`
+
+When `Phylodynamics` is also loaded, `PhyloBenchmarks` automatically exposes typed tree constructors via a Julia package extension:
+
+```julia
+using PhyloBenchmarks, Phylodynamics
+
+bdt = load_dated_tree("hiv1-uganda-fc-gp-subtype-d")   # Phylodynamics.DatedTree
+mgp = load_mgp_tree("ebola-sierra-leone-2014-dudas")   # Phylodynamics.MGPTree
+tr  = load_phylo_tree("mers-cov-camel-human-dudas2018") # Phylodynamics.PhyloTree (substitution)
+```
+
+## Standardized Dataset Layout
+
+Every dataset under `datasets/<id>/` follows the [Schema Specification](datasets/SCHEMA.md):
+
+```text
+datasets/<id>/
+├── dataset.toml       # Biological, temporal, deme & suggested-model metadata
+├── provenance.toml    # Source URLs, accessions, citations, DOIs, licenses & caveats
+├── tree.nwk           # Standardized Newick phylogeny (dated or substitution-length)
+├── tips.csv           # Exact tip_id, sample_time, sample_year, deme (+ extra fields)
+├── tree_mgp.nwk       # Optional: PhyloPOMP-annotated genealogy
+├── sequences.fasta    # Optional: In-frame aligned nucleotide sequences
+└── CHECKSUMS.sha256   # Bit-level SHA-256 integrity manifest
+```
+
+## Included Dataset Families (31 Datasets)
+
+- **Acute Epidemics (4):** Nextstrain Ebola (2013–2016), Dudas et al. (2017) Ebola Sierra Leone BEAST MCC (`n=268`), SARS-CoV-2 (open global focal clade), Mpox lineage B.1.
+- **Seasonal & Endemic Viruses (6):** Seasonal Influenza A/H3N2, RSV-A, Seasonal Coronavirus OC43, Human Metapneumovirus A, Enterovirus D68, Norovirus GII.4.
+- **Vector-Borne Pathogens (5):** Dengue virus serotype 2, Zika virus, Chikungunya virus, Oropouche virus (M segment), Yellow fever virus.
+- **Zoonotic Spillover Interfaces (8):** MERS-CoV camel–human ML tree (Dudas et al. 2018), Lassa virus *Mastomys*–human ML tree (Andersen et al. 2015), Nextstrain Avian Influenza A/H5N1 (US cattle/avian/human), West Nile virus (North America), Lassa S-segment, Rabies, Nipah, Andes Hantavirus.
+- **Structured Source–Sink Phylogeography (4):** Ugandan HIV-1 Subtype A1 & D — verified Lake Victoria Fishing Communities (`JX4989*`) vs. Rakai General Population (`KX944*`), plus Bbosa et al. (2019) full Subtype A1 (`n=295`) and Subtype D (`n=208`) *pol* alignments & dated trees.
+- **Vaccine-Preventable & Chronic Endemic (4):** Measles (North America), Mumps (North America), Rubella, *Mycobacterium tuberculosis*.
+
+## Vignettes
+
+1. [Catalog, Schema & Provenance](vignettes/01_catalog_and_provenance.jl) — Programmatic discovery, filtering, provenance auditing, and SHA-256 verification.
+2. [Acute Epidemics](vignettes/02_acute_epidemics.jl) — Tree span, lineages-through-time (LTT) signatures, and rapid-growth phylodynamic features across Ebola, SARS-CoV-2, and Mpox.
+3. [Seasonal & Endemic Pathogens](vignettes/03_seasonal_and_endemic.jl) — Multi-year persistence, recurrent epidemic waves, and coalescent timescales across H3N2, RSV-A, OC43, EV-D68, and Dengue.
+4. [Zoonotic Spillover Interfaces](vignettes/04_zoonotic_spillover.jl) — Clock dating (`lsd_date` / `treedater_date`), host-oversampling asymmetry, and multi-host structure in MERS, Lassa, H5N1, and WNV.
+5. [Structured Source–Sink Phylogeography](vignettes/05_uganda_hiv_sink_source.jl) — Ugandan HIV-1 fishing communities vs. general population: contrasting discrete trait analysis (DTA) against Volz (2012) structured coalescent (`:SC`).
+
+## Licensing & Attribution
+
+Code, schemas, and vignettes are MIT-licensed ([LICENSE](LICENSE)). Individual empirical datasets retain their original upstream open-access licenses and primary citations documented in each dataset's `provenance.toml`.

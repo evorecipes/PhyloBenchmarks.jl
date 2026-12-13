@@ -1,0 +1,29 @@
+id = "nextstrain-tb"
+name = "Mycobacterium tuberculosis (global)"
+pathogen = "Mycobacterium tuberculosis"
+category = "chronic_endemic"
+region = "Global (lineage focal clade)"
+tree_type = "dated"
+time_unit = "years"
+n_tips = 137
+n_demes = 1
+demes = ["I"]
+host_mode = "single"
+root_year = 489.517
+max_tip_year = 2026.45
+span_years = 1536.94
+t0_year = 428.04
+root_t = 61.4775
+tf = 1598.42
+has_sequences = false
+has_mgp_tree = true
+suggested_model = "Slow SEIR / Exposed-Latent Coalescent"
+notes = "M. tuberculosis global lineage clade (clock-dated)"
+
+[deme_counts]
+I = 137
+
+[files]
+tree = "tree.nwk"
+tree_mgp = "tree_mgp.nwk"
+tips = "tips.csv"

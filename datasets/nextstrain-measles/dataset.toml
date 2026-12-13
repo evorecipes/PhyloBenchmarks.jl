@@ -1,0 +1,29 @@
+id = "nextstrain-measles"
+name = "Measles virus (North America)"
+pathogen = "Measles morbillivirus"
+category = "vaccine_preventable"
+region = "North America"
+tree_type = "dated"
+time_unit = "days"
+n_tips = 153
+n_demes = 1
+demes = ["I"]
+host_mode = "single"
+root_year = 2025.57
+max_tip_year = 2026.41
+span_years = 0.841
+t0_year = 2025.53
+root_t = 15.3588
+tf = 322.534
+has_sequences = false
+has_mgp_tree = true
+suggested_model = "Episodic SEIR / SIR"
+notes = "2025-2026 North America measles outbreak clade"
+
+[deme_counts]
+I = 153
+
+[files]
+tree = "tree.nwk"
+tree_mgp = "tree_mgp.nwk"
+tips = "tips.csv"

@@ -1,0 +1,30 @@
+id = "hiv1-uganda-fc-gp-subtype-a1"
+name = "Ugandan HIV-1 Subtype A1: Lake Victoria Fishing Communities vs. Rakai General Population"
+pathogen = "HIV-1 (pol protease + RT, 1,257 bp)"
+category = "structured_phylogeography"
+region = "Uganda (Lake Victoria & Rakai)"
+tree_type = "dated"
+time_unit = "years"
+n_tips = 39
+n_demes = 2
+demes = ["FC", "GP"]
+host_mode = "structured_2deme"
+root_year = 1995.02
+max_tip_year = 2013.83
+span_years = 18.8121
+t0_year = 1995.02
+root_t = 0
+tf = 18.8121
+has_sequences = true
+has_mgp_tree = false
+suggested_model = "2-Deme Asymmetric Structured Coalescent (Volz 2012 :SC) vs. Mk2 DTA"
+notes = "Verified-label Lake Victoria Fishing Communities (JX498971-JX499018, Bbosa et al. 2019) paired with dated Rakai General Population HIV-1 pol sequences (KX944*)."
+
+[deme_counts]
+FC = 16
+GP = 23
+
+[files]
+tree = "tree.nwk"
+tips = "tips.csv"
+sequences = "sequences.fasta"

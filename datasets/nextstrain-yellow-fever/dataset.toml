@@ -1,0 +1,30 @@
+id = "nextstrain-yellow-fever"
+name = "Yellow fever virus"
+pathogen = "Yellow fever virus"
+category = "vector_borne"
+region = "Americas & Africa"
+tree_type = "dated"
+time_unit = "years"
+n_tips = 153
+n_demes = 2
+demes = ["Ih", "Ir"]
+host_mode = "res_human"
+root_year = 1991.43
+max_tip_year = 2025.19
+span_years = 33.761
+t0_year = 1990.08
+root_t = 1.3504
+tf = 35.1114
+has_sequences = false
+has_mgp_tree = true
+suggested_model = "Sylvatic-Urban 2-Deme / SIR"
+notes = "2015-2025 Brazil sylvatic-to-human YFV wave"
+
+[deme_counts]
+Ir = 109
+Ih = 44
+
+[files]
+tree = "tree.nwk"
+tree_mgp = "tree_mgp.nwk"
+tips = "tips.csv"

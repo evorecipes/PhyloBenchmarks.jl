@@ -1,0 +1,375 @@
+schema_version = "1.0.0"
+n_datasets = 31
+generated_date = "2026-12-12"
+
+[[datasets]]
+id = "ebola-sierra-leone-2014-dudas"
+name = "Ebola Sierra Leone 2014-2015 (Dudas MCC)"
+pathogen = "Ebola virus (Zaire ebolavirus, Makona)"
+category = "acute_epidemic"
+tree_type = "dated"
+time_unit = "days"
+n_tips = 268
+n_demes = 1
+has_sequences = false
+source = "Dudas et al. 2017"
+
+[[datasets]]
+id = "nextstrain-ebola"
+name = "Ebola virus (2013-2016 West Africa)"
+pathogen = "Ebola virus (Zaire ebolavirus)"
+category = "acute_epidemic"
+tree_type = "dated"
+time_unit = "days"
+n_tips = 187
+n_demes = 1
+has_sequences = false
+source = "Nextstrain"
+
+[[datasets]]
+id = "nextstrain-mpox"
+name = "Mpox virus (lineage B.1)"
+pathogen = "Mpox virus (lineage B.1)"
+category = "acute_epidemic"
+tree_type = "dated"
+time_unit = "days"
+n_tips = 177
+n_demes = 1
+has_sequences = false
+source = "Nextstrain"
+
+[[datasets]]
+id = "nextstrain-ncov"
+name = "SARS-CoV-2 (open global 6m)"
+pathogen = "SARS-CoV-2"
+category = "acute_epidemic"
+tree_type = "dated"
+time_unit = "days"
+n_tips = 183
+n_demes = 1
+has_sequences = false
+source = "Nextstrain"
+
+[[datasets]]
+id = "nextstrain-tb"
+name = "Mycobacterium tuberculosis (global)"
+pathogen = "Mycobacterium tuberculosis"
+category = "chronic_endemic"
+tree_type = "dated"
+time_unit = "years"
+n_tips = 137
+n_demes = 1
+has_sequences = false
+source = "Nextstrain"
+
+[[datasets]]
+id = "nextstrain-enterovirus"
+name = "Enterovirus D68"
+pathogen = "Enterovirus D68"
+category = "seasonal_endemic"
+tree_type = "dated"
+time_unit = "days"
+n_tips = 153
+n_demes = 1
+has_sequences = false
+source = "Nextstrain"
+
+[[datasets]]
+id = "nextstrain-hmpv"
+name = "Human metapneumovirus A"
+pathogen = "Human Metapneumovirus A"
+category = "seasonal_endemic"
+tree_type = "dated"
+time_unit = "days"
+n_tips = 91
+n_demes = 1
+has_sequences = false
+source = "Nextstrain"
+
+[[datasets]]
+id = "nextstrain-norovirus"
+name = "Norovirus GII.4"
+pathogen = "Norovirus GII.4"
+category = "seasonal_endemic"
+tree_type = "dated"
+time_unit = "years"
+n_tips = 191
+n_demes = 1
+has_sequences = false
+source = "Nextstrain"
+
+[[datasets]]
+id = "nextstrain-rsv"
+name = "RSV-A (3-year)"
+pathogen = "Respiratory Syncytial Virus A"
+category = "seasonal_endemic"
+tree_type = "dated"
+time_unit = "days"
+n_tips = 174
+n_demes = 1
+has_sequences = false
+source = "Nextstrain"
+
+[[datasets]]
+id = "nextstrain-seasonal-cov"
+name = "Seasonal coronavirus OC43"
+pathogen = "Human Coronavirus OC43"
+category = "seasonal_endemic"
+tree_type = "dated"
+time_unit = "days"
+n_tips = 118
+n_demes = 1
+has_sequences = false
+source = "Nextstrain"
+
+[[datasets]]
+id = "nextstrain-seasonal-flu"
+name = "Seasonal influenza A/H3N2 (3-year)"
+pathogen = "Seasonal Influenza A/H3N2"
+category = "seasonal_endemic"
+tree_type = "dated"
+time_unit = "days"
+n_tips = 181
+n_demes = 1
+has_sequences = false
+source = "Nextstrain"
+
+[[datasets]]
+id = "hiv1-uganda-bbosa2019-subtype-a1"
+name = "Ugandan HIV-1 Subtype A1 Full Cohort (Bbosa et al. 2019, 295 pol sequences)"
+pathogen = "HIV-1 (pol, 1,257 bp)"
+category = "structured_phylogeography"
+tree_type = "dated"
+time_unit = "years"
+n_tips = 295
+n_demes = 2
+has_sequences = true
+source = "GenBank / Bbosa et al. 2019"
+
+[[datasets]]
+id = "hiv1-uganda-bbosa2019-subtype-d"
+name = "Ugandan HIV-1 Subtype D Full Cohort (Bbosa et al. 2019, 208 pol sequences)"
+pathogen = "HIV-1 (pol, 1,257 bp)"
+category = "structured_phylogeography"
+tree_type = "dated"
+time_unit = "years"
+n_tips = 208
+n_demes = 2
+has_sequences = true
+source = "GenBank / Bbosa et al. 2019"
+
+[[datasets]]
+id = "hiv1-uganda-fc-gp-subtype-a1"
+name = "Ugandan HIV-1 Subtype A1: Lake Victoria Fishing Communities vs. Rakai General Population"
+pathogen = "HIV-1 (pol, 1,257 bp)"
+category = "structured_phylogeography"
+tree_type = "dated"
+time_unit = "years"
+n_tips = 39
+n_demes = 2
+has_sequences = true
+source = "GenBank / Bbosa et al. 2019"
+
+[[datasets]]
+id = "hiv1-uganda-fc-gp-subtype-d"
+name = "Ugandan HIV-1 Subtype D: Lake Victoria Fishing Communities vs. Rakai General Population"
+pathogen = "HIV-1 (pol, 1,257 bp)"
+category = "structured_phylogeography"
+tree_type = "dated"
+time_unit = "years"
+n_tips = 87
+n_demes = 2
+has_sequences = true
+source = "GenBank / Bbosa et al. 2019"
+
+[[datasets]]
+id = "nextstrain-measles"
+name = "Measles virus (North America)"
+pathogen = "Measles morbillivirus"
+category = "vaccine_preventable"
+tree_type = "dated"
+time_unit = "days"
+n_tips = 153
+n_demes = 1
+has_sequences = false
+source = "Nextstrain"
+
+[[datasets]]
+id = "nextstrain-mumps"
+name = "Mumps virus (North America)"
+pathogen = "Mumps orthorubulavirus"
+category = "vaccine_preventable"
+tree_type = "dated"
+time_unit = "days"
+n_tips = 171
+n_demes = 1
+has_sequences = false
+source = "Nextstrain"
+
+[[datasets]]
+id = "nextstrain-rubella"
+name = "Rubella virus"
+pathogen = "Rubella virus"
+category = "vaccine_preventable"
+tree_type = "dated"
+time_unit = "years"
+n_tips = 92
+n_demes = 1
+has_sequences = false
+source = "Nextstrain"
+
+[[datasets]]
+id = "nextstrain-chikv"
+name = "Chikungunya virus (South America)"
+pathogen = "Chikungunya virus"
+category = "vector_borne"
+tree_type = "dated"
+time_unit = "days"
+n_tips = 165
+n_demes = 1
+has_sequences = false
+source = "Nextstrain"
+
+[[datasets]]
+id = "nextstrain-dengue"
+name = "Dengue virus serotype 2"
+pathogen = "Dengue virus serotype 2"
+category = "vector_borne"
+tree_type = "dated"
+time_unit = "years"
+n_tips = 175
+n_demes = 1
+has_sequences = false
+source = "Nextstrain"
+
+[[datasets]]
+id = "nextstrain-oropouche"
+name = "Oropouche virus (M segment)"
+pathogen = "Oropouche virus (M segment)"
+category = "vector_borne"
+tree_type = "dated"
+time_unit = "days"
+n_tips = 187
+n_demes = 1
+has_sequences = false
+source = "Nextstrain"
+
+[[datasets]]
+id = "nextstrain-yellow-fever"
+name = "Yellow fever virus"
+pathogen = "Yellow fever virus"
+category = "vector_borne"
+tree_type = "dated"
+time_unit = "years"
+n_tips = 153
+n_demes = 2
+has_sequences = false
+source = "Nextstrain"
+
+[[datasets]]
+id = "nextstrain-zika"
+name = "Zika virus"
+pathogen = "Zika virus"
+category = "vector_borne"
+tree_type = "dated"
+time_unit = "days"
+n_tips = 174
+n_demes = 1
+has_sequences = false
+source = "Nextstrain"
+
+[[datasets]]
+id = "lassa-mastomys-human-andersen2015"
+name = "Lassa Virus Rodent-Human Spillover ML Tree"
+pathogen = "Lassa mammarenavirus (L segment)"
+category = "zoonotic_spillover"
+tree_type = "substitution"
+time_unit = "substitutions_per_site"
+n_tips = 72
+n_demes = 2
+has_sequences = false
+source = "Andersen et al. 2015"
+
+[[datasets]]
+id = "mers-cov-camel-human-dudas2018"
+name = "MERS-CoV Camel-Human Spillover ML Tree"
+pathogen = "MERS-CoV"
+category = "zoonotic_spillover"
+tree_type = "substitution"
+time_unit = "substitutions_per_site"
+n_tips = 274
+n_demes = 2
+has_sequences = false
+source = "Dudas et al. 2018"
+
+[[datasets]]
+id = "nextstrain-avian-flu"
+name = "Avian Influenza H5N1 (US cattle outbreak)"
+pathogen = "Avian Influenza A/H5N1"
+category = "zoonotic_spillover"
+tree_type = "dated"
+time_unit = "days"
+n_tips = 142
+n_demes = 2
+has_sequences = false
+source = "Nextstrain"
+
+[[datasets]]
+id = "nextstrain-hantavirus"
+name = "Andes hantavirus (S segment)"
+pathogen = "Andes hantavirus (S segment)"
+category = "zoonotic_spillover"
+tree_type = "dated"
+time_unit = "years"
+n_tips = 141
+n_demes = 2
+has_sequences = false
+source = "Nextstrain"
+
+[[datasets]]
+id = "nextstrain-lassa"
+name = "Lassa virus (S segment)"
+pathogen = "Lassa virus (S segment)"
+category = "zoonotic_spillover"
+tree_type = "dated"
+time_unit = "years"
+n_tips = 93
+n_demes = 2
+has_sequences = false
+source = "Nextstrain"
+
+[[datasets]]
+id = "nextstrain-nipah"
+name = "Nipah virus"
+pathogen = "Nipah virus"
+category = "zoonotic_spillover"
+tree_type = "dated"
+time_unit = "years"
+n_tips = 96
+n_demes = 2
+has_sequences = false
+source = "Nextstrain"
+
+[[datasets]]
+id = "nextstrain-rabies"
+name = "Rabies virus"
+pathogen = "Rabies lyssavirus"
+category = "zoonotic_spillover"
+tree_type = "dated"
+time_unit = "years"
+n_tips = 141
+n_demes = 2
+has_sequences = false
+source = "Nextstrain"
+
+[[datasets]]
+id = "nextstrain-wnv"
+name = "West Nile virus (North America)"
+pathogen = "West Nile virus"
+category = "zoonotic_spillover"
+tree_type = "dated"
+time_unit = "years"
+n_tips = 138
+n_demes = 2
+has_sequences = false
+source = "Nextstrain"

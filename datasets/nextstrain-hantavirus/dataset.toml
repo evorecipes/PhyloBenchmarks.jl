@@ -1,0 +1,30 @@
+id = "nextstrain-hantavirus"
+name = "Andes hantavirus (S segment)"
+pathogen = "Andes hantavirus (S segment)"
+category = "zoonotic_spillover"
+region = "South America"
+tree_type = "dated"
+time_unit = "years"
+n_tips = 141
+n_demes = 2
+demes = ["Ih", "Ir"]
+host_mode = "res_human"
+root_year = 1720.75
+max_tip_year = 2026.74
+span_years = 305.986
+t0_year = 1708.51
+root_t = 12.2395
+tf = 318.226
+has_sequences = false
+has_mgp_tree = true
+suggested_model = "2-Deme Rodent-Human Spillover"
+notes = "Andes hantavirus rodent-human clade (clock-dated)"
+
+[deme_counts]
+Ir = 36
+Ih = 105
+
+[files]
+tree = "tree.nwk"
+tree_mgp = "tree_mgp.nwk"
+tips = "tips.csv"

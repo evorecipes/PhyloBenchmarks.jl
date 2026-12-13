@@ -1,0 +1,29 @@
+id = "nextstrain-mpox"
+name = "Mpox virus (lineage B.1)"
+pathogen = "Mpox virus (lineage B.1)"
+category = "acute_epidemic"
+region = "Global (2022-2026)"
+tree_type = "dated"
+time_unit = "days"
+n_tips = 177
+n_demes = 1
+demes = ["I"]
+host_mode = "single"
+root_year = 2025.16
+max_tip_year = 2026.67
+span_years = 1.504
+t0_year = 2025.09
+root_t = 27.4668
+tf = 576.803
+has_sequences = false
+has_mgp_tree = true
+suggested_model = "SEIR / SIR (heavy-tailed contact)"
+notes = "2025-2026 global mpox lineage B.1 clade"
+
+[deme_counts]
+I = 177
+
+[files]
+tree = "tree.nwk"
+tree_mgp = "tree_mgp.nwk"
+tips = "tips.csv"

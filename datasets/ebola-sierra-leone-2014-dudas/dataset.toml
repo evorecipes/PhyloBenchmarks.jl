@@ -1,0 +1,29 @@
+id = "ebola-sierra-leone-2014-dudas"
+name = "Ebola virus Sierra Leone 2014-2015 (Dudas et al. 2017 BEAST MCC)"
+pathogen = "Ebola virus (Zaire ebolavirus, Makona)"
+category = "acute_epidemic"
+region = "Sierra Leone (West Africa)"
+tree_type = "dated"
+time_unit = "days"
+n_tips = 268
+n_demes = 1
+demes = ["I"]
+host_mode = "single"
+root_year = 2013.99
+max_tip_year = 2015.3
+span_years = 1.3101
+t0_year = 2013.99
+root_t = 0
+tf = 478.532
+has_sequences = false
+has_mgp_tree = true
+suggested_model = "SEIR / Skyline SEIR (piecewise beta)"
+notes = "268-tip Sierra Leone subtree extracted from the 1,610-genome BEAST MCC phylogeny of Dudas et al. (2017)."
+
+[deme_counts]
+I = 268
+
+[files]
+tree = "tree.nwk"
+tree_mgp = "tree_mgp.nwk"
+tips = "tips.csv"

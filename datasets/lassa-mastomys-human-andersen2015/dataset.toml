@@ -1,0 +1,26 @@
+id = "lassa-mastomys-human-andersen2015"
+name = "Lassa Virus L-Segment Rodent-to-Human Spillover ML Tree (Andersen et al. 2015)"
+pathogen = "Lassa mammarenavirus (L segment)"
+category = "zoonotic_spillover"
+region = "West Africa (Sierra Leone & Nigeria)"
+tree_type = "substitution"
+time_unit = "substitutions_per_site"
+sequence_length_nt = 7429
+n_tips = 72
+n_demes = 2
+demes = ["human", "rodent"]
+host_mode = "zoonotic_2host"
+min_tip_year = 1976.5
+max_tip_year = 2012.5
+has_sequences = false
+has_mgp_tree = false
+suggested_model = "Clock Dating (lsd_date / treedater_date) + One-Way Zoonotic Spillover SC"
+notes = "Unrooted IQ-TREE substitution-length phylogeny (7,429 nt L segment; 8 Mastomys natalensis rodent reservoir, 64 human isolates; 8:1 human:reservoir oversampling)."
+
+[deme_counts]
+human = 64
+rodent = 8
+
+[files]
+tree = "tree.nwk"
+tips = "tips.csv"

@@ -1,0 +1,11 @@
+source_name = "Dudas et al. (2017) ebov/space-time GitHub archive"
+source_title = "Virus genomes reveal factors that spread and sustained the Ebola epidemic"
+source_url = "https://github.com/ebov/space-time"
+upstream_updated = "2017-04-12"
+fetch_date = "2026-12-10"
+clock_dated_locally = false
+citations = ["Dudas G, Carvalho LM, Bedford T, et al. (2017). Virus genomes reveal factors that spread and sustained the Ebola epidemic. Nature 544:309-315."]
+dois = ["10.1038/nature22040"]
+license = "CC-BY-4.0 (ebov/space-time repository)"
+processing_steps = ["Obtained Makona_1610_cds_ig.MCC.tree from https://github.com/ebov/space-time.", "Extracted the 268-tip Sierra Leone transmission clade and converted branch lengths to days.", "Exported both PhyloPOMP-annotated tree_mgp.nwk and standard Newick tree.nwk with tips.csv."]
+caveats = "Subtree tip labels were anonymized to sequential IDs (EBOV_SL_001..268) during MGP extraction; full 1,610-tip MCC tree is archived at https://github.com/ebov/space-time."

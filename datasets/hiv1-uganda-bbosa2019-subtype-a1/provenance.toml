@@ -1,0 +1,11 @@
+source_name = "NCBI GenBank (Bbosa et al. 2019 & Rakai Health Sciences Program)"
+source_title = "Phylogeography of HIV-1 suggests that Ugandan fishing communities are a sink for, not a source of, virus from general populations"
+source_url = "https://www.nature.com/articles/s41598-018-37458-x"
+accessions = "MG434786-MG435347; JX498971-JX499018"
+fetch_date = "2026-12-12"
+clock_dated_locally = true
+citations = ["Bbosa N, Ssemwanga D, Nsubuga RN, et al. (2019). Phylogeography of HIV-1 suggests that Ugandan fishing communities are a sink for, not a source of, virus from general populations. Scientific Reports 9:1051."]
+dois = ["10.1038/s41598-018-37458-x"]
+license = "Public domain NCBI GenBank nucleotide records; article CC-BY-4.0"
+processing_steps = ["Downloaded GenBank records via NCBI E-utilities.", "Aligned all HIV-1 pol sequences in-frame (1,257 bp) using reference-anchored banded Needleman-Wunsch alignment.", "Reconstructed TN93 BioNJ phylogeny and dated with Phylodynamics.treedater_date using exact collection years."]
+caveats = "Per Bbosa et al.'s confidentiality policy, MG434786-MG435347 strip per-sequence FC/GP labels on GenBank; verified FC-vs-GP datasets strictly pair explicitly labeled JX4989* FC sequences with dated Rakai KX944* GP sequences without imputing missing labels."

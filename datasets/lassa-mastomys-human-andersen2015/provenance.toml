@@ -1,0 +1,10 @@
+source_name = "KEMRI-Wellcome Trust phylodynamics repository / Andersen et al. (2015)"
+source_title = "Clinical sequencing uncovers origins and evolution of Lassa virus"
+source_url = "https://github.com/sdwfrost/kemri-phylodynamics"
+fetch_date = "2026-12-07"
+clock_dated_locally = false
+citations = ["Andersen KG, Shapiro BJ, Matranga CB, et al. (2015). Clinical sequencing uncovers origins and evolution of Lassa virus. Cell 162(4):738-750."]
+dois = ["10.1016/j.cell.2015.07.020"]
+license = "Open-access Cell article / kemri-phylodynamics teaching archive"
+processing_steps = ["Archived lasv.treefile (72 L-segment sequences, IQ-TREE ML phylogeny) from https://github.com/sdwfrost/kemri-phylodynamics.", "Parsed sampling years (1976-2012) and Mastomys/human host labels into tips.csv."]
+caveats = "Extreme 8:1 human-to-rodent oversampling makes this a classic test case for reservoir masking in discrete trait analysis vs. structured coalescent inference."

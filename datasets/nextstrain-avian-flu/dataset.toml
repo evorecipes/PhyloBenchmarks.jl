@@ -1,0 +1,30 @@
+id = "nextstrain-avian-flu"
+name = "Avian Influenza H5N1 (US cattle outbreak)"
+pathogen = "Avian Influenza A/H5N1"
+category = "zoonotic_spillover"
+region = "United States (2024-2026)"
+tree_type = "dated"
+time_unit = "days"
+n_tips = 142
+n_demes = 2
+demes = ["Ia", "Ic"]
+host_mode = "cattle_av"
+root_year = 2024.8
+max_tip_year = 2025.61
+span_years = 0.808
+t0_year = 2024.76
+root_t = 14.7561
+tf = 309.878
+has_sequences = false
+has_mgp_tree = true
+suggested_model = "Multi-Host Spillover (Avian -> Cattle -> Human)"
+notes = "2024-2025 US dairy cattle + avian H5N1 clade"
+
+[deme_counts]
+Ic = 104
+Ia = 38
+
+[files]
+tree = "tree.nwk"
+tree_mgp = "tree_mgp.nwk"
+tips = "tips.csv"

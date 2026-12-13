@@ -1,0 +1,14 @@
+source_name = "Nextstrain"
+source_title = "Real-time tracking of rabies full genome virus evolution"
+source_url = "https://nextstrain.org/rabies"
+api_url = "https://nextstrain.org/charon/getDataset?prefix=rabies"
+nextstrain_prefix = "rabies"
+focal_node = "NODE_0001575"
+upstream_updated = "2026-12-11"
+fetch_date = "2026-12-12"
+clock_dated_locally = true
+citations = ["Hadfield J, Megill C, Bell SM, et al. (2018). Nextstrain: real-time tracking of pathogen evolution. Bioinformatics 34(23):4121-4123."]
+dois = ["10.1093/bioinformatics/bty407"]
+license = "Open-access Nextstrain public Auspice build (CC-BY-4.0 / public domain sequences; see upstream Nextstrain page for individual sequence contributor attributions)"
+processing_steps = ["Downloaded public Nextstrain Auspice JSON from https://nextstrain.org/charon/getDataset?prefix=rabies.", "Extracted focal clade rooted at NODE_0001575 (141 tips) with strictly positive binary branch lengths in years.", "Clock-dated via Phylodynamics.treedater_date where upstream build lacked calendar node times.", "Exported standardized tree.nwk, PhyloPOMP-annotated tree_mgp.nwk, and tips.csv."]
+caveats = "Upstream divergence-only Auspice build was clock-dated using tip collection dates prior to focal extraction."

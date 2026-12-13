@@ -1,0 +1,26 @@
+name = "PhyloBenchmarks"
+uuid = "b4f9c2a1-7e3d-4c8b-a512-9d6f3e8c1a04"
+authors = ["Simon D. W. Frost <sdwfrost@gmail.com>"]
+version = "0.1.0"
+
+[deps]
+Dates = "ade2ca70-3891-5945-98fb-dc099432e06a"
+Printf = "de0858da-6303-5e67-8744-51eddeeeb8d7"
+SHA = "ea8e919c-243c-51af-8825-aaa63cd721ce"
+TOML = "fa267f1f-6049-4f14-aa54-33bafae1ed76"
+
+[weakdeps]
+Phylodynamics = "7a4e8c92-3b1f-4d8a-9c56-1e8f0a2b3c4d"
+
+[extensions]
+PhyloBenchmarksPhylodynamicsExt = "Phylodynamics"
+
+[compat]
+Phylodynamics = "0.1"
+julia = "1.10"
+
+[extras]
+Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
+
+[targets]
+test = ["Test"]

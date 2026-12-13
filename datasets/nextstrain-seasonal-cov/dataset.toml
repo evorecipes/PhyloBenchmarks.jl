@@ -1,0 +1,29 @@
+id = "nextstrain-seasonal-cov"
+name = "Seasonal coronavirus OC43"
+pathogen = "Human Coronavirus OC43"
+category = "seasonal_endemic"
+region = "Global"
+tree_type = "dated"
+time_unit = "days"
+n_tips = 118
+n_demes = 1
+demes = ["I"]
+host_mode = "single"
+root_year = 2015.52
+max_tip_year = 2020
+span_years = 4.483
+t0_year = 2015.29
+root_t = 81.8708
+tf = 1719.29
+has_sequences = false
+has_mgp_tree = true
+suggested_model = "Seasonal SIRS (Sinusoidal beta)"
+notes = "2015-2020 HCoV-OC43 seasonal endemic clade"
+
+[deme_counts]
+I = 118
+
+[files]
+tree = "tree.nwk"
+tree_mgp = "tree_mgp.nwk"
+tips = "tips.csv"

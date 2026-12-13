@@ -1,0 +1,6 @@
+[deps]
+Documenter = "e30172f5-a6a5-5a46-863b-614d45cd2de4"
+PhyloBenchmarks = "b4f9c2a1-7e3d-4c8b-a512-9d6f3e8c1a04"
+
+[compat]
+Documenter = "1"

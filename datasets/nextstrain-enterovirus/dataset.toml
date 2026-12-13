@@ -1,0 +1,29 @@
+id = "nextstrain-enterovirus"
+name = "Enterovirus D68"
+pathogen = "Enterovirus D68"
+category = "seasonal_endemic"
+region = "Global"
+tree_type = "dated"
+time_unit = "days"
+n_tips = 153
+n_demes = 1
+demes = ["I"]
+host_mode = "single"
+root_year = 2014.06
+max_tip_year = 2015.69
+span_years = 1.625
+t0_year = 2013.98
+root_t = 29.6684
+tf = 623.037
+has_sequences = false
+has_mgp_tree = true
+suggested_model = "Biennial Seasonal SIRS"
+notes = "2014-2015 Enterovirus D68 outbreak wave"
+
+[deme_counts]
+I = 153
+
+[files]
+tree = "tree.nwk"
+tree_mgp = "tree_mgp.nwk"
+tips = "tips.csv"
