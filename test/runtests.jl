@@ -4,9 +4,9 @@ using PhyloBenchmarks
 @testset "PhyloBenchmarks.jl Catalog, Schema & Provenance Suite" begin
     @testset "1. Master Catalog & Filtering" begin
         all_ds = list_datasets()
-        @test length(all_ds) == 31
+        @test length(all_ds) == 32
         ids = dataset_ids()
-        @test length(ids) == length(unique(ids)) == 31
+        @test length(ids) == length(unique(ids)) == 32
 
         # Category and attribute filters
         zoon = list_datasets(category = "zoonotic_spillover")
@@ -20,8 +20,19 @@ using PhyloBenchmarks
         ])
 
         seq_ds = list_datasets(has_sequences = true)
-        @test length(seq_ds) == 4
-        @test all(d -> startswith(d.id, "hiv1-uganda-"), seq_ds)
+        @test length(seq_ds) == 11
+        for expected_id in (
+            "ebola-makona-100-dudas2017",
+            "lassa-mastomys-human-andersen2015",
+            "mers-cov-camel-human-dudas2018",
+            "nextstrain-rubella",
+            "nextstrain-zika",
+            "nextstrain-dengue",
+            "nextstrain-mumps",
+            "hiv1-uganda-fc-gp-subtype-d",
+        )
+            @test any(d -> d.id == expected_id, seq_ds)
+        end
 
         multi = list_datasets(min_demes = 2)
         @test length(multi) >= 6
@@ -30,8 +41,8 @@ using PhyloBenchmarks
     @testset "2. SHA-256 Integrity Verification" begin
         chk = verify_checksums()
         @test chk.ok
-        @test chk.n_datasets == 31
-        @test chk.n_files >= 150
+        @test chk.n_datasets == 32
+        @test chk.n_files >= 160
         @test isempty(chk.failures)
     end
 
@@ -67,6 +78,32 @@ using PhyloBenchmarks
             end
             @test !isempty(prov["citations"])
             @test !isempty(prov["processing_steps"])
+
+            # Verify aligned FASTA integrity & exact 1-to-1 tip correspondence whenever sequences.fasta is bundled
+            if get(meta, "has_sequences", false)
+                @test ds.sequences_path !== nothing && isfile(ds.sequences_path)
+                fasta_ids = String[]
+                seq_lens = Int[]
+                cur_len = 0
+                for line in eachline(ds.sequences_path)
+                    s = strip(line)
+                    isempty(s) && continue
+                    if startswith(s, ">")
+                        !isempty(fasta_ids) && push!(seq_lens, cur_len)
+                        push!(fasta_ids, strip(s[2:end]))
+                        cur_len = 0
+                    else
+                        cur_len += length(s)
+                    end
+                end
+                !isempty(fasta_ids) && push!(seq_lens, cur_len)
+                @test length(fasta_ids) == meta["n_tips"]
+                @test Set(fasta_ids) == Set(t.tip_id for t in ds.tips)
+                @test length(unique(seq_lens)) == 1 && first(seq_lens) > 0
+                if haskey(meta, "sequence_length_nt")
+                    @test first(seq_lens) == meta["sequence_length_nt"]
+                end
+            end
         end
     end
 

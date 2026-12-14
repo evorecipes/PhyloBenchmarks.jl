@@ -12,7 +12,7 @@ demes = ["human", "rodent"]
 host_mode = "zoonotic_2host"
 min_tip_year = 1976.5
 max_tip_year = 2012.5
-has_sequences = false
+has_sequences = true
 has_mgp_tree = false
 suggested_model = "Clock Dating (lsd_date / treedater_date) + One-Way Zoonotic Spillover SC"
 notes = "Unrooted IQ-TREE substitution-length phylogeny (7,429 nt L segment; 8 Mastomys natalensis rodent reservoir, 64 human isolates; 8:1 human:reservoir oversampling)."
@@ -24,3 +24,4 @@ rodent = 8
 [files]
 tree = "tree.nwk"
 tips = "tips.csv"
+sequences = "sequences.fasta"

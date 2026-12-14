@@ -6,5 +6,5 @@ clock_dated_locally = false
 citations = ["Dudas G, Carvalho LM, Rambaut A, Bedford T (2018). MERS-CoV spillover at the camel-human interface. eLife 7:e31257."]
 dois = ["10.7554/eLife.31257"]
 license = "CC-BY-4.0 (eLife open access / kemri-phylodynamics)"
-processing_steps = ["Archived mers.treefile (274 complete coding genomes, IQ-TREE ML phylogeny) from https://github.com/sdwfrost/kemri-phylodynamics.", "Parsed exact ISO tip dates (YYYY-MM-DD / YYYY-MM) and camel/human host labels into tips.csv."]
+processing_steps = ["Archived mers.treefile (274 complete coding genomes, IQ-TREE ML phylogeny) from https://github.com/sdwfrost/kemri-phylodynamics.", "Parsed exact ISO tip dates (YYYY-MM-DD / YYYY-MM) and camel/human host labels into tips.csv.", "Bundled exact matching 274-taxon x 29,364 bp complete coding-genome nucleotide alignment (mers/mers.fas) from https://github.com/sdwfrost/kemri-phylodynamics in tips.csv order as sequences.fasta."]
 caveats = "Branch lengths are in substitutions/site; root and time-scale with Phylodynamics.lsd_date or Phylodynamics.treedater_date before coalescent fitting."

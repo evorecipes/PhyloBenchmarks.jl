@@ -12,7 +12,7 @@ demes = ["camel", "human"]
 host_mode = "zoonotic_2host"
 min_tip_year = 2012.29
 max_tip_year = 2015.71
-has_sequences = false
+has_sequences = true
 has_mgp_tree = false
 suggested_model = "Clock Dating (lsd_date / treedater_date) + One-Way Zoonotic Spillover SC"
 notes = "Unrooted IQ-TREE substitution-length phylogeny (29,364 nt coding region); ideal for benchmarking molecular clock dating and asymmetric camel -> human spillover inference."
@@ -24,3 +24,4 @@ human = 174
 [files]
 tree = "tree.nwk"
 tips = "tips.csv"
+sequences = "sequences.fasta"

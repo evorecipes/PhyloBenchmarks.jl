@@ -1,0 +1,32 @@
+id = "ebola-makona-100-dudas2017"
+name = "Ebola Makona 100-Genome 3-Country Subsample (Dudas et al. 2017)"
+pathogen = "Ebola virus (Zaire ebolavirus, Makona)"
+category = "acute_epidemic"
+region = "West Africa (Guinea, Liberia, Sierra Leone)"
+tree_type = "dated"
+time_unit = "years"
+sequence_length_nt = 18996
+n_tips = 100
+n_demes = 3
+demes = ["GIN", "LBR", "SLE"]
+host_mode = "structured_3deme"
+root_year = 2013.9273
+max_tip_year = 2015.6959
+span_years = 1.7685
+t0_year = 2013.9273
+root_t = 0
+tf = 1.7685
+has_sequences = true
+has_mgp_tree = false
+suggested_model = "HKY85+G4 + Strict/UCLN Clock + Skygrid or 3-Country Structured Coalescent / Discrete Phylogeography"
+notes = "Temporally stratified 100-genome subsample (30 GIN, 30 LBR, 40 SLE; <=2% ambiguity; exact YYYY-MM-DD dates) with paired 18,996 bp aligned coding+intergenic genomes and exact pruned BEAST MCC subtree from Dudas et al. (2017)."
+
+[deme_counts]
+GIN = 30
+LBR = 30
+SLE = 40
+
+[files]
+tree = "tree.nwk"
+tips = "tips.csv"
+sequences = "sequences.fasta"

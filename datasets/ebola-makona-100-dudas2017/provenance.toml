@@ -1,0 +1,11 @@
+source_name = "Dudas et al. (2017) ebov/space-time GitHub archive"
+source_title = "Virus genomes reveal factors that spread and sustained the Ebola epidemic"
+source_url = "https://github.com/ebov/space-time"
+upstream_updated = "2017-04-12"
+fetch_date = "2026-12-14"
+clock_dated_locally = false
+citations = ["Dudas G, Carvalho LM, Bedford T, et al. (2017). Virus genomes reveal factors that spread and sustained the Ebola epidemic. Nature 544:309-315."]
+dois = ["10.1038/nature22040"]
+license = "CC-BY-4.0 (ebov/space-time repository)"
+processing_steps = ["Downloaded Makona_1610_genomes_2016-06-23.fasta, Makona_1610_cds_ig.MCC.tree, and Makona_1610_metadata_2016-06-23.csv from https://github.com/ebov/space-time.", "Filtered to sequences with exact YYYY-MM-DD sampling dates, known country in {GIN, LBR, SLE}, and <=2% ambiguity.", "Deterministically selected 100 temporally stratified genomes balanced across countries (30 GIN, 30 LBR, 40 SLE).", "Pruned Makona_1610_cds_ig.MCC.tree to the exact 100 selected tips while preserving BEAST MCC branch lengths in years (max date discrepancy 0.0 yr).", "Replaced pipe delimiters with underscores in tip_id for cross-tool Newick compatibility (original_label preserved in tips.csv) and exported tree.nwk, tips.csv, and sequences.fasta."]
+caveats = "Balanced 100-genome subsample (30 GIN, 30 LBR, 40 SLE) designed for rapid end-to-end phylogenetic + 3-deme phylogeographic/phylodynamic benchmarking; full 1,610-genome alignment is archived at https://github.com/ebov/space-time."

@@ -5,7 +5,7 @@
 
 **Documentation & Vignettes:** [evorecipes.github.io/PhyloBenchmarks.jl](https://evorecipes.github.io/PhyloBenchmarks.jl/)
 
-`PhyloBenchmarks.jl` is a curated, standardized collection of **31 real-world empirical phylodynamic benchmark datasets** spanning acute epidemics, seasonal/endemic respiratory viruses, vector-borne arboviruses, zoonotic spillover interfaces, and structured source–sink phylogeography — complete with machine-readable metadata (`dataset.toml`), full provenance & licensing (`provenance.toml`), SHA-256 integrity checksums (`CHECKSUMS.sha256`), and executable vignettes.
+`PhyloBenchmarks.jl` is a curated, standardized collection of **32 real-world empirical phylogenetic and phylodynamic benchmark datasets** (including **11 with full aligned `sequences.fasta` nucleotide alignments** for end-to-end `PhyloInference.jl` + `Phylodynamics.jl` workflows) spanning acute epidemics, seasonal/endemic respiratory viruses, vector-borne arboviruses, zoonotic spillover interfaces, and structured source–sink phylogeography — complete with machine-readable metadata (`dataset.toml`), full provenance & licensing (`provenance.toml`), SHA-256 integrity checksums (`CHECKSUMS.sha256`), and executable vignettes.
 
 Core loading and checksum verification use **only Julia standard libraries** (`TOML`, `SHA`, `Printf`, `Dates`), with a lightweight package extension that integrates directly with [`Phylodynamics.jl`](https://github.com/evorecipes/Phylodynamics.jl) when both packages are loaded.
 
@@ -13,12 +13,14 @@ Core loading and checksum verification use **only Julia standard libraries** (`T
 
 ```julia
 using Pkg
-Pkg.add(url = "https://github.com/evorecipes/PhyloBenchmarks.jl")
+Pkg.Registry.add(url = "https://github.com/evorecipes/EvorecipesRegistry.git")
+Pkg.add("PhyloBenchmarks")
 
 using PhyloBenchmarks
 
-# Browse the 31 standardized datasets
+# Browse the 32 standardized datasets (or filter to those with sequence alignments)
 summarize_catalog()
+list_datasets(has_sequences = true)
 list_datasets(category = "zoonotic_spillover")
 list_datasets(min_demes = 2)
 
@@ -60,14 +62,14 @@ datasets/<id>/
 └── CHECKSUMS.sha256   # Bit-level SHA-256 integrity manifest
 ```
 
-## Included Dataset Families (31 Datasets)
+## Included Dataset Families (32 Datasets, 11 with Sequence Alignments)
 
-- **Acute Epidemics (4):** Nextstrain Ebola (2013–2016), Dudas et al. (2017) Ebola Sierra Leone BEAST MCC (`n=268`), SARS-CoV-2 (open global focal clade), Mpox lineage B.1.
+- **Acute Epidemics (5):** Dudas et al. (2017) Ebola Makona 100-genome 3-country subsample (`GIN`/`LBR`/`SLE`, `18,996 bp` `sequences.fasta` + pruned MCC tree), Dudas et al. (2017) Ebola Sierra Leone BEAST MCC (`n=268`), Nextstrain Ebola (2013–2016), SARS-CoV-2 (open global focal clade), Mpox lineage B.1.
 - **Seasonal & Endemic Viruses (6):** Seasonal Influenza A/H3N2, RSV-A, Seasonal Coronavirus OC43, Human Metapneumovirus A, Enterovirus D68, Norovirus GII.4.
-- **Vector-Borne Pathogens (5):** Dengue virus serotype 2, Zika virus, Chikungunya virus, Oropouche virus (M segment), Yellow fever virus.
-- **Zoonotic Spillover Interfaces (8):** MERS-CoV camel–human ML tree (Dudas et al. 2018), Lassa virus *Mastomys*–human ML tree (Andersen et al. 2015), Nextstrain Avian Influenza A/H5N1 (US cattle/avian/human), West Nile virus (North America), Lassa S-segment, Rabies, Nipah, Andes Hantavirus.
-- **Structured Source–Sink Phylogeography (4):** Ugandan HIV-1 Subtype A1 & D — verified Lake Victoria Fishing Communities (`JX4989*`) vs. Rakai General Population (`KX944*`), plus Bbosa et al. (2019) full Subtype A1 (`n=295`) and Subtype D (`n=208`) *pol* alignments & dated trees.
-- **Vaccine-Preventable & Chronic Endemic (4):** Measles (North America), Mumps (North America), Rubella, *Mycobacterium tuberculosis*.
+- **Vector-Borne Pathogens (5):** Dengue virus serotype 2 (`10,506 bp` `sequences.fasta`), Zika virus (`10,744 bp` `sequences.fasta`), Chikungunya virus, Oropouche virus (M segment), Yellow fever virus.
+- **Zoonotic Spillover Interfaces (8):** MERS-CoV camel–human ML tree + complete coding alignment (`274 × 29,364 bp` `sequences.fasta`, Dudas et al. 2018), Lassa virus *Mastomys*–human ML tree + L-segment alignment (`72 × 7,429 bp` `sequences.fasta`, Andersen et al. 2015), Nextstrain Avian Influenza A/H5N1 (US cattle/avian/human), West Nile virus (North America), Lassa S-segment, Rabies, Nipah, Andes Hantavirus.
+- **Structured Source–Sink Phylogeography (4):** Ugandan HIV-1 Subtype A1 & D — verified Lake Victoria Fishing Communities (`JX4989*`) vs. Rakai General Population (`KX944*`), plus Bbosa et al. (2019) full Subtype A1 (`n=295`) and Subtype D (`n=208`) *pol* alignments (`sequences.fasta`) & dated trees.
+- **Vaccine-Preventable & Chronic Endemic (4):** Measles (North America), Mumps (North America, `14,423 bp` `sequences.fasta`), Rubella (`9,761 bp` `sequences.fasta`, 70% GC), *Mycobacterium tuberculosis*.
 
 ## Vignettes
 
