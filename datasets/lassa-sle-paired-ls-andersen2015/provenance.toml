@@ -1,0 +1,16 @@
+source_name = "NCBI GenBank BioProject PRJNA254017 (Andersen et al. 2015)"
+source_title = "Clinical sequencing uncovers origins and evolution of Lassa virus"
+source_url = "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA254017"
+fetch_date = "2026-12-20"
+clock_dated_locally = true
+citations = ["Andersen KG, Shapiro BJ, Matranga CB, et al. (2015). Clinical sequencing uncovers origins and evolution of Lassa virus. Cell 162(4):738-750."]
+dois = ["10.1016/j.cell.2015.07.020"]
+license = "Public domain / NCBI GenBank open-access sequence records (KM821772-KM822128)"
+processing_steps = [
+    "Queried NCBI E-utilities for all 361 Lassa virus nuccore records in BioProject PRJNA254017.",
+    "Paired complete Segment L (>=6,500 nt) and Segment S (>=3,000 nt) sequences by exact isolate strain name within Sierra Leone (Lineage IV; 70 paired isolates).",
+    "Extracted exact GenBank annotated coding sequences (fasta_cds_na) for L polymerase (Segment L) and GPC + NP (Segment S), retaining all 55 isolates with exact gap-free codon-aligned lengths (L=6,663 nt, GPC=1,476 nt, NP=1,710 nt; 7 Mastomys natalensis, 48 Homo sapiens).",
+    "Wrote matched sequences_L.fasta, sequences_S.fasta, concatenated sequences.fasta (9,849 nt), and tips.csv with per-isolate GenBank accessions acc_L and acc_S.",
+    "Constructed clock-dated Segment L (tree_L.nwk, copied to tree.nwk) and Segment S (tree_S.nwk) phylogenies via PhyloARG.build_dated_block_tree (JC69 NJ + root-to-tip dating)."
+]
+caveats = "Collection dates in GenBank PRJNA254017 are reported at calendar-year resolution (2009-2013) and mapped to mid-year decimals (YYYY.5). Only isolates with exact gap-free CDS lengths in all three genes (L, GPC, NP) are retained to avoid alignment-gap artifacts."

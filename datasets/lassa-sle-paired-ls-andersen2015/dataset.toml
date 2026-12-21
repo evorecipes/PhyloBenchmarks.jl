@@ -1,0 +1,35 @@
+id = "lassa-sle-paired-ls-andersen2015"
+name = "Lassa Virus Sierra Leone Paired L+S Multi-Segment Benchmark (Andersen et al. 2015)"
+pathogen = "Lassa mammarenavirus (Lineage IV, paired L + S segments)"
+category = "zoonotic_spillover"
+region = "Sierra Leone (Kenema District)"
+tree_type = "dated"
+time_unit = "years"
+sequence_length_nt = 9849
+n_tips = 55
+n_demes = 2
+demes = ["rodent", "human"]
+host_mode = "zoonotic_2host"
+min_tip_year = 2009.5
+max_tip_year = 2013.5
+has_sequences = true
+has_mgp_tree = false
+suggested_model = "Prevalence-Coupled Multi-Segment ReassortSC / Joint Sequence-to-ARG MCMC (PhyloARG.jl)"
+notes = "55 Sierra Leone Lineage IV isolates with exact gap-free paired coding sequences for both Segment L (L polymerase CDS, 6,663 nt) and Segment S (GPC 1,476 nt + NP 1,710 nt = 3,186 nt); 7 Mastomys natalensis reservoir and 48 Homo sapiens isolates (2009–2013). Ideal empirical multi-segment reassortment & zoonotic co-location benchmark."
+
+[segments]
+L = { length_nt = 6663, genes = ["L"], fasta = "sequences_L.fasta", tree = "tree_L.nwk" }
+S = { length_nt = 3186, genes = ["GPC", "NP"], fasta = "sequences_S.fasta", tree = "tree_S.nwk" }
+
+[deme_counts]
+rodent = 7
+human = 48
+
+[files]
+tree = "tree.nwk"
+tree_L = "tree_L.nwk"
+tree_S = "tree_S.nwk"
+tips = "tips.csv"
+sequences = "sequences.fasta"
+sequences_L = "sequences_L.fasta"
+sequences_S = "sequences_S.fasta"

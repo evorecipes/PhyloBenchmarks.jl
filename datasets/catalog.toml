@@ -1,6 +1,6 @@
 schema_version = "1.0.0"
-n_datasets = 32
-generated_date = "2026-12-14"
+n_datasets = 33
+generated_date = "2026-12-20"
 
 [[datasets]]
 id = "ebola-makona-100-dudas2017"
@@ -301,6 +301,18 @@ n_tips = 72
 n_demes = 2
 has_sequences = true
 source = "Andersen et al. 2015"
+
+[[datasets]]
+id = "lassa-sle-paired-ls-andersen2015"
+name = "Lassa Virus Sierra Leone Paired L+S Multi-Segment Benchmark (Andersen et al. 2015)"
+pathogen = "Lassa mammarenavirus (Lineage IV, paired L + S segments)"
+category = "zoonotic_spillover"
+tree_type = "dated"
+time_unit = "years"
+n_tips = 55
+n_demes = 2
+has_sequences = true
+source = "NCBI GenBank PRJNA254017 / Andersen et al. 2015"
 
 [[datasets]]
 id = "mers-cov-camel-human-dudas2018"

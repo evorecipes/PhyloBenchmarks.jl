@@ -4,13 +4,13 @@ using PhyloBenchmarks
 @testset "PhyloBenchmarks.jl Catalog, Schema & Provenance Suite" begin
     @testset "1. Master Catalog & Filtering" begin
         all_ds = list_datasets()
-        @test length(all_ds) == 32
+        @test length(all_ds) == 33
         ids = dataset_ids()
-        @test length(ids) == length(unique(ids)) == 32
+        @test length(ids) == length(unique(ids)) == 33
 
         # Category and attribute filters
         zoon = list_datasets(category = "zoonotic_spillover")
-        @test length(zoon) >= 8
+        @test length(zoon) >= 9
         @test all(d -> d.category == "zoonotic_spillover", zoon)
 
         sub_trees = list_datasets(tree_type = "substitution")
@@ -20,10 +20,11 @@ using PhyloBenchmarks
         ])
 
         seq_ds = list_datasets(has_sequences = true)
-        @test length(seq_ds) == 11
+        @test length(seq_ds) == 12
         for expected_id in (
             "ebola-makona-100-dudas2017",
             "lassa-mastomys-human-andersen2015",
+            "lassa-sle-paired-ls-andersen2015",
             "mers-cov-camel-human-dudas2018",
             "nextstrain-rubella",
             "nextstrain-zika",
@@ -35,13 +36,13 @@ using PhyloBenchmarks
         end
 
         multi = list_datasets(min_demes = 2)
-        @test length(multi) >= 6
+        @test length(multi) >= 7
     end
 
     @testset "2. SHA-256 Integrity Verification" begin
         chk = verify_checksums()
         @test chk.ok
-        @test chk.n_datasets == 32
+        @test chk.n_datasets == 33
         @test chk.n_files >= 160
         @test isempty(chk.failures)
     end
