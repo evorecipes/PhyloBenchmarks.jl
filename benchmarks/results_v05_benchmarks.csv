@@ -1,0 +1,27 @@
+benchmark,variant,N,metric1,metric2,metric3,metric4
+sc_adjoint,PL2,20,0.1937,0.4506,2.327,3.497e-15
+sc_adjoint,SC,20,0.2727,0.6306,2.312,3.393e-15
+sc_adjoint,PL2,50,0.9434,5.8749,6.228,4.913e-15
+sc_adjoint,SC,50,1.8487,7.7268,4.180,4.781e-15
+sc_adjoint,PL2,100,3.4719,40.1044,11.551,7.175e-15
+sc_adjoint,SC,100,4.9095,61.3373,12.493,1.998e-14
+sc_adjoint,PL2,200,16.7842,382.0812,22.764,1.366e-14
+sc_adjoint,SC,200,20.7886,709.2180,34.116,3.181e-14
+mtbd_grad,analytic,20,0.1216,0.1327,1.091,1.835e-08
+mtbd_grad,analytic,50,0.2323,0.2439,1.050,9.697e-09
+mtbd_grad,analytic,100,0.4101,0.4409,1.075,2.160e-08
+mtbd_grad,analytic,200,0.8261,0.9270,1.122,2.587e-08
+mtbd_mcmc,NUTS,20,28.684,3.28,50.48,1.76
+mtbd_mcmc,MH,20,2.782,1.79,3.53,1.27
+prefix_spr,HeightStratifiedLorentzSPR,20,26.90,1.2710,0.9015,1.410
+prefix_spr,LorentzSPR,20,16.70,1.2581,1.0272,1.225
+prefix_spr,HeightStratifiedLorentzSPR,40,22.38,2.4662,1.9641,1.256
+prefix_spr,LorentzSPR,40,14.27,2.4524,2.1726,1.129
+prefix_spr,HeightStratifiedLorentzSPR,80,25.10,4.6924,3.5777,1.312
+prefix_spr,LorentzSPR,80,18.31,4.8482,3.8465,1.260
+mf_evidence,H1 (μ=0.4)|MF :is2_psis (exact LBDP),12,-2231.8444,2.0508,-0.644,0.871
+mf_evidence,H1 (μ=0.4)|MF :annealed_pf (exact LBDP),12,-2228.2059,1.3751,-1.109,0.591
+mf_evidence,H1 (μ=0.4)|MF :is2_psis (64-ptcl PF),12,-2233.3987,1.4657,-1.436,0.249
+mf_evidence,H2 (μ=1.1)|MF :is2_psis (exact LBDP),12,-2231.1881,1.3160,-0.671,0.128
+mf_evidence,H2 (μ=1.1)|MF :annealed_pf (exact LBDP),12,-2234.5157,1.1748,-0.934,0.325
+mf_evidence,H2 (μ=1.1)|MF :is2_psis (64-ptcl PF),12,-2233.2060,2.3081,-0.639,0.291

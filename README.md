@@ -79,6 +79,13 @@ datasets/<id>/
 4. [Zoonotic Spillover Interfaces](vignettes/04_zoonotic_spillover.jl) — Clock dating (`lsd_date` / `treedater_date`), host-oversampling asymmetry, and multi-host structure in MERS, Lassa, H5N1, and WNV.
 5. [Structured Source–Sink Phylogeography](vignettes/05_uganda_hiv_sink_source.jl) — Ugandan HIV-1 fishing communities vs. general population: contrasting discrete trait analysis (DTA) against Volz (2012) structured coalescent (`:SC`).
 
+## Integrated Phylodynamics Benchmarks (`PhyloInference v0.5.0` + `Phylodynamics v0.4.2`)
+
+Reproducible end-to-end empirical outbreak pipelines and algorithmic scaling benchmarks live under `benchmarks/`:
+
+- [`benchmarks/real_outbreak_v05_analysis.jl`](benchmarks/real_outbreak_v05_analysis.jl) ([results](benchmarks/results_real_outbreak_v05.md)) — Full integrated workflow on **Lassa virus** (`lassa-mastomys-human-andersen2015`: `warmstart_phylodynamics`, 2-deme `MTBDPrior` $O(N)$ tree-HMC NUTS, `posterior_branch_jumps`, `structural_tree_ppc`) and **Ebola Makona** (`ebola-makona-100-dudas2017`: `InfectionAgeCoalescentPrior`, 3-country reverse-mode SC adjoint, `MGPPrior` + `SCBridgeGuide` + `HeightStratifiedLorentzSPROperator` + `AVMVNOperator`, and reference-normalized `multifidelity_marginal_likelihood`).
+- [`benchmarks/phylodynamics_v05_benchmarks.jl`](benchmarks/phylodynamics_v05_benchmarks.jl) ([results](benchmarks/results_v05_benchmarks.md) · [CSV](benchmarks/results_v05_benchmarks.csv)) — Scaling benchmarks for reverse-mode structured-coalescent adjoints (`N = 20–200`), `MTBDPrior` $O(N)$ analytical height gradients & NUTS vs. MH, `HeightStratifiedLorentzSPROperator` PF prefix-checkpoint reuse, and `multifidelity_marginal_likelihood`.
+
 ## Licensing & Attribution
 
 Code, schemas, and vignettes are MIT-licensed ([LICENSE](LICENSE)). Individual empirical datasets retain their original upstream open-access licenses and primary citations documented in each dataset's `provenance.toml`.
