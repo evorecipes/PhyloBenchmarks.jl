@@ -566,12 +566,12 @@ function main()
     dag_w = build_hiv_dag(); sample_mcmc(dag_w; n_iter = 4, burnin = 2, continuous_sampler = :NUTS, include_topology = false, rng = MersenneTwister(1))
     dag_hiv_n = build_hiv_dag()
     t_hiv_n = @elapsed post_hiv_n = sample_mcmc(
-        dag_hiv_n; n_iter = 280, burnin = 70, thin = 1,
+        dag_hiv_n; n_iter = 400, burnin = 100, thin = 1,
         continuous_sampler = :NUTS, include_topology = false,
         rng = MersenneTwister(101),
     )
     tr_n_hiv = extract_pi_traces(post_hiv_n, ["rate" => :rate, "kappa" => :kappa, "Ne1" => :ne1, "Ne2" => :ne2, "m12" => :m12, "m21" => :m21])
-    r_hiv_n = summarize_traces("PhyloInference NUTS (fix-topo)", t_hiv_n, 280, tr_n_hiv, keys_hiv)
+    r_hiv_n = summarize_traces("PhyloInference NUTS (fix-topo)", t_hiv_n, 400, tr_n_hiv, keys_hiv)
     push!(all_rows, merge((; bench = "A1: HIV-1 D (N=87)"), r_hiv_n))
 
     # Run PhyloInference.jl :MH (fixed topology)
@@ -678,14 +678,15 @@ function main()
     r_eb_b = summarize_traces("BEAST 2.7 Mascot (fix-topo)", t_eb_b, 25_000, tr_b_eb, keys_eb_sc)
     push!(all_rows, merge((; bench = "A2: Ebola 3-country (N=100)"), r_eb_b))
 
+    dag_eb_w = build_eb_sc_dag(); sample_mcmc(dag_eb_w; n_iter = 4, burnin = 2, continuous_sampler = :NUTS, include_topology = false, rng = MersenneTwister(11))
     dag_eb_n = build_eb_sc_dag()
     t_eb_n = @elapsed post_eb_n = sample_mcmc(
-        dag_eb_n; n_iter = 240, burnin = 60, thin = 1,
+        dag_eb_n; n_iter = 400, burnin = 100, thin = 1,
         continuous_sampler = :NUTS, include_topology = false,
         rng = MersenneTwister(101),
     )
     tr_n_eb = extract_pi_traces(post_eb_n, ["rate" => :rate, "kappa" => :kappa, "Ne_GIN" => :ne1, "Ne_LBR" => :ne2, "Ne_SLE" => :ne3])
-    r_eb_n = summarize_traces("PhyloInference NUTS (fix-topo)", t_eb_n, 240, tr_n_eb, keys_eb_sc)
+    r_eb_n = summarize_traces("PhyloInference NUTS (fix-topo)", t_eb_n, 400, tr_n_eb, keys_eb_sc)
     push!(all_rows, merge((; bench = "A2: Ebola 3-country (N=100)"), r_eb_n))
 
     dag_eb_m = build_eb_sc_dag()
@@ -799,23 +800,24 @@ function main()
     dag_la_w = build_la_mtbd_dag(); sample_mcmc(dag_la_w; n_iter = 4, burnin = 2, continuous_sampler = :NUTS, include_topology = false, rng = MersenneTwister(3))
     dag_la_n = build_la_mtbd_dag()
     t_la_n = @elapsed post_la_n = sample_mcmc(
-        dag_la_n; n_iter = 240, burnin = 60, thin = 1,
+        dag_la_n; n_iter = 400, burnin = 100, thin = 1,
         continuous_sampler = :NUTS, include_topology = false,
         rng = MersenneTwister(101),
     )
     tr_n_la = extract_pi_traces(post_la_n, ["rate" => :rate, "kappa" => :kappa, "lam_H" => :lam_h, "lam_R" => :lam_r, "q_HR" => :q_hr, "q_RH" => :q_rh])
-    r_la_n = summarize_traces("PhyloInference NUTS (fix-topo)", t_la_n, 240, tr_n_la, keys_la)
+    r_la_n = summarize_traces("PhyloInference NUTS (fix-topo)", t_la_n, 400, tr_n_la, keys_la)
     push!(all_rows, merge((; bench = "B1: Lassa (N=72, MTBD)"), r_la_n))
 
     # PhyloInference.jl :MH (fixed topology)
+    dag_la_mw = build_la_mtbd_dag(); sample_mcmc(dag_la_mw; n_iter = 10, burnin = 5, continuous_sampler = :MH, include_topology = false, rng = MersenneTwister(4))
     dag_la_m = build_la_mtbd_dag()
     t_la_m = @elapsed post_la_m = sample_mcmc(
-        dag_la_m; n_iter = 8000, burnin = 2000, thin = 10,
+        dag_la_m; n_iter = 25_000, burnin = 6_250, thin = 20,
         continuous_sampler = :MH, include_topology = false,
         rng = MersenneTwister(101),
     )
     tr_m_la = extract_pi_traces(post_la_m, ["rate" => :rate, "kappa" => :kappa, "lam_H" => :lam_h, "lam_R" => :lam_r, "q_HR" => :q_hr, "q_RH" => :q_rh])
-    r_la_m = summarize_traces("PhyloInference MH (fix-topo)", t_la_m, 8000, tr_m_la, keys_la)
+    r_la_m = summarize_traces("PhyloInference MH (fix-topo)", t_la_m, 25_000, tr_m_la, keys_la)
     push!(all_rows, merge((; bench = "B1: Lassa (N=72, MTBD)"), r_la_m))
 
     push!(post_tables, @sprintf("### B1. Lassa Virus MTBD Posterior Parity (N=72)\n| Param | BEAST 2.7 BDMM-Prime | PhyloInference NUTS | PhyloInference MH |\n|---|---|---|---|\n| `TreeHeight` | %.2f ± %.2f | %.2f ± %.2f | %.2f ± %.2f |\n| `rate` | %.3e ± %.1e | %.3e ± %.1e | %.3e ± %.1e |\n| `kappa` | %.2f ± %.2f | %.2f ± %.2f | %.2f ± %.2f |\n| `λ_H` | %.3f ± %.3f | %.3f ± %.3f | %.3f ± %.3f |\n| `λ_R` | %.3f ± %.3f | %.3f ± %.3f | %.3f ± %.3f |\n",
@@ -920,10 +922,11 @@ function main()
     r_ebs_b = summarize_traces("BEAST 2.7 BDMM-Prime Skyline", t_ebs_b, 16_000, tr_b_ebs, keys_ebs)
     push!(all_rows, merge((; bench = "B2: Ebola Skyline (N=100)"), r_ebs_b))
 
+    dag_ebs_w = build_eb_sky_dag(); sample_mcmc(dag_ebs_w; n_iter = 4, burnin = 2, continuous_sampler = :NUTS, nuts_max_depth = 3, include_topology = false, rng = MersenneTwister(5))
     dag_ebs_n = build_eb_sky_dag()
     t_ebs_n = @elapsed post_ebs_n = sample_mcmc(
-        dag_ebs_n; n_iter = 90, burnin = 25, thin = 1,
-        continuous_sampler = :NUTS, nuts_max_depth = 3, include_topology = false,
+        dag_ebs_n; n_iter = 320, burnin = 100, thin = 1,
+        continuous_sampler = :NUTS, nuts_max_depth = 4, include_topology = false,
         rng = MersenneTwister(101),
     )
     tr_n_ebs = Dict(
@@ -937,12 +940,13 @@ function main()
         "Re_2014_LBR" => Float64.(post_ebs_n.params[:l2_l]) ./ 26.5,
         "Re_2014_SLE" => Float64.(post_ebs_n.params[:l2_s]) ./ 26.5,
     )
-    r_ebs_n = summarize_traces("PhyloInference Skyline NUTS", t_ebs_n, 90, tr_n_ebs, keys_ebs)
+    r_ebs_n = summarize_traces("PhyloInference Skyline NUTS", t_ebs_n, 320, tr_n_ebs, keys_ebs)
     push!(all_rows, merge((; bench = "B2: Ebola Skyline (N=100)"), r_ebs_n))
 
+    dag_ebs_mw = build_eb_sky_dag(); sample_mcmc(dag_ebs_mw; n_iter = 10, burnin = 5, continuous_sampler = :MH, include_topology = false, rng = MersenneTwister(6))
     dag_ebs_m = build_eb_sky_dag()
     t_ebs_m = @elapsed post_ebs_m = sample_mcmc(
-        dag_ebs_m; n_iter = 8000, burnin = 2000, thin = 10,
+        dag_ebs_m; n_iter = 16_000, burnin = 4_000, thin = 10,
         continuous_sampler = :MH, include_topology = false,
         rng = MersenneTwister(101),
     )
@@ -957,7 +961,7 @@ function main()
         "Re_2014_LBR" => Float64.(post_ebs_m.params[:l2_l]) ./ 26.5,
         "Re_2014_SLE" => Float64.(post_ebs_m.params[:l2_s]) ./ 26.5,
     )
-    r_ebs_m = summarize_traces("PhyloInference Skyline MH", t_ebs_m, 8000, tr_m_ebs, keys_ebs)
+    r_ebs_m = summarize_traces("PhyloInference Skyline MH", t_ebs_m, 16_000, tr_m_ebs, keys_ebs)
     push!(all_rows, merge((; bench = "B2: Ebola Skyline (N=100)"), r_ebs_m))
 
     push!(post_tables, @sprintf("### B2. Ebola Makona 2-Epoch Skyline Re(t) Posterior Parity (N=100)\n| Parameter | BEAST 2.7 BDMM-Prime | PhyloInference NUTS | PhyloInference MH |\n|---|---|---|---|\n| `Re (2014 surge) GIN` | %.2f ± %.2f | %.2f ± %.2f | %.2f ± %.2f |\n| `Re (2014 surge) LBR` | %.2f ± %.2f | %.2f ± %.2f | %.2f ± %.2f |\n| `Re (2014 surge) SLE` | %.2f ± %.2f | %.2f ± %.2f | %.2f ± %.2f |\n| `Re (2015 decline) GIN` | %.2f ± %.2f | %.2f ± %.2f | %.2f ± %.2f |\n| `Re (2015 decline) LBR` | %.2f ± %.2f | %.2f ± %.2f | %.2f ± %.2f |\n| `Re (2015 decline) SLE` | %.2f ± %.2f | %.2f ± %.2f | %.2f ± %.2f |\n",

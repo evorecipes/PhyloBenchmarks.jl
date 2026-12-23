@@ -1,0 +1,10 @@
+benchmark,engine,wall_s,n_states,states_per_s,min_ess,min_ess_per_s,med_ess,med_ess_per_s,tlik_ess_per_s,tlen_ess_per_s,topo_exploration
+"J1: HIV-1 D (N=87, Joint Topo)","BEAST 2.7 Mascot (joint-topo)",16.229,100000,6161.6,4.89,0.302,182.83,11.265,0.585,0.529,"—"
+"J1: HIV-1 D (N=87, Joint Topo)","PhyloInference MH (joint-topo)",10.784,100000,9272.9,3.68,0.341,45.82,4.249,0.893,0.341,"798 topos, RF=72.7"
+"J1: HIV-1 D (N=87, Joint Topo)","PhyloInference NUTS+Topo",10.796,1200,111.2,2.76,0.256,7.08,0.656,0.656,0.331,"46 topos, RF=47.6"
+"J2: Lassa (N=72, Joint Topo)","BEAST 2.7 BDMM-Prime (joint-topo)",24.726,25000,1011.1,2.23,0.090,4.60,0.186,0.149,0.092,"—"
+"J2: Lassa (N=72, Joint Topo)","PhyloInference MH (joint-topo)",7.399,25000,3379.1,4.47,0.604,66.43,8.979,2.201,0.959,"104 topos, RF=7.0"
+"J2: Lassa (N=72, Joint Topo)","PhyloInference NUTS+Topo",11.100,800,72.1,1.33,0.120,7.73,0.696,1.272,0.696,"6 topos, RF=6.0"
+"J3: Ebola Skyline (N=100, Joint Topo)","BEAST 2.7 BDMM-Prime Skyline",22.461,20000,890.4,0.00,0.000,4.41,0.196,0.110,0.196,"—"
+"J3: Ebola Skyline (N=100, Joint Topo)","PhyloInference Skyline MH",14.002,20000,1428.4,2.12,0.151,48.72,3.480,0.167,0.151,"473 topos, RF=88.8"
+"J3: Ebola Skyline (N=100, Joint Topo)","PhyloInference Skyline NUTS+Topo",13.701,1000,73.0,9.10,0.664,48.09,3.510,0.664,3.510,"74 topos, RF=65.3"
