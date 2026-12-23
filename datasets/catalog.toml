@@ -1,6 +1,6 @@
 schema_version = "1.0.0"
-n_datasets = 33
-generated_date = "2026-12-20"
+n_datasets = 34
+generated_date = "2026-12-22"
 
 [[datasets]]
 id = "ebola-makona-100-dudas2017"
@@ -397,3 +397,15 @@ n_tips = 138
 n_demes = 2
 has_sequences = false
 source = "Nextstrain"
+
+[[datasets]]
+id = "influenza-h3n2-ny-4seg-holmes2005"
+name = "Seasonal Influenza A/H3N2 New York State 4-Segment Benchmark (Holmes/Ghedin et al. 2005)"
+pathogen = "Influenza A virus (H3N2, paired PB2 + HA + NP + NA segments)"
+category = "seasonal_respiratory"
+tree_type = "dated"
+time_unit = "years"
+n_tips = 73
+n_demes = 1
+has_sequences = true
+source = "Holmes et al. 2005 / Ghedin et al. 2005 (NIAID IGSP)"

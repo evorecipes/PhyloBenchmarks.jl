@@ -1,0 +1,19 @@
+source_name = "NCBI GenBank NIAID Influenza Genome Sequencing Project (CY000001–CY004000; Ghedin et al. 2005 / Holmes et al. 2005)"
+source_title = "Whole-Genome Analysis of Human Influenza A Virus Reveals Multiple Persistent Lineages and Reassortment among Recent H3N2 Viruses"
+source_url = "https://www.ncbi.nlm.nih.gov/nuccore/?term=CY000001:CY004000[ACCN]"
+fetch_date = "2026-12-22"
+clock_dated_locally = true
+citations = [
+    "Holmes EC, Ghedin E, Miller N, Taylor J, Bao Y, St George K, Grenfell BT, Salzberg SL, Fraser CM, Lipman DJ, Taubenberger JK (2005). Whole-Genome Analysis of Human Influenza A Virus Reveals Multiple Persistent Lineages and Reassortment among Recent H3N2 Viruses. PLOS Biology 3(9):e300.",
+    "Ghedin E, Sengamalay NA, Shumway M, et al. (2005). Large-scale sequencing of human influenza reveals the dynamic nature of viral genome evolution. Nature 437(7062):1162-1166."
+]
+dois = ["10.1371/journal.pbio.0030300", "10.1038/nature04239"]
+license = "Public domain / NCBI GenBank open-access sequence records (NIAID IGSP CY000001–CY004000)"
+processing_steps = [
+    "Queried NCBI E-utilities across CY000001:CY004000 (3,875 records) and indexed all 378 New York State H3N2 strains possessing complete paired segments 1 (PB2), 4 (HA), 5 (NP), and 6 (NA).",
+    "Selected a deterministic year-stratified panel across 1998–2005 (up to 16 candidate strains/year) and retrieved exact day-level /collection_date entries from GenBank HA records (107 day-dated strains).",
+    "Extracted GenBank annotated coding sequences (fasta_cds_na) for PB2 (2,280 nt), HA (1,701 nt), NP (1,497 nt), and NA (1,410 nt), retaining gap-free canonical-length isolates (<= 5 ambiguous N bases) balanced to up to 10 isolates per calendar year (73 isolates total: 10 each in 1998–2003, 6 in 2004, 7 in 2005).",
+    "Wrote matched sequences_{PB2,HA,NP,NA}.fasta, concatenated sequences.fasta (6,888 nt), and tips.csv with ISO collection_date, exact fractional sample_year, and per-segment GenBank accessions.",
+    "Constructed clock-dated segment phylogenies (tree_{PB2,HA,NP,NA}.nwk, with tree_HA.nwk copied to tree.nwk) via PhyloARG.build_dated_block_tree (JC69 NJ + root-to-tip dating)."
+]
+caveats = "Strains were stratified up to 10 per calendar year from the 378 complete 4-segment New York H3N2 genomes in CY000001:CY004000; only isolates with exact day-level collection dates and gap-free modal CDS lengths across all 4 segments are included."

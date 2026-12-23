@@ -1,0 +1,40 @@
+id = "influenza-h3n2-ny-4seg-holmes2005"
+name = "Seasonal Influenza A/H3N2 New York State 4-Segment Benchmark (Holmes/Ghedin et al. 2005)"
+pathogen = "Influenza A virus (H3N2, paired PB2 + HA + NP + NA segments)"
+category = "seasonal_respiratory"
+region = "New York State, USA"
+tree_type = "dated"
+time_unit = "years"
+sequence_length_nt = 6888
+n_tips = 73
+n_demes = 1
+demes = ["human"]
+host_mode = "single_host"
+min_tip_year = 1998.8356
+max_tip_year = 2005.1781
+has_sequences = true
+has_mgp_tree = false
+suggested_model = "Joint Coalescent–Recombination Skyline & Multi-Segment ReassortSC MCMC (PhyloARG.jl)"
+notes = "73 day-dated seasonal Influenza A/H3N2 isolates from New York State spanning 7 consecutive winter seasons (Nov 1998 – Mar 2005; NIAID IGSP / Ghedin et al. 2005, Holmes et al. 2005) with exact gap-free codon-aligned coding sequences across four major segments: PB2 (2,280 nt), HA (1,701 nt), NP (1,497 nt), and NA (1,410 nt; 6,888 nt total). Flagship high-reassortment empirical benchmark for estimating time-varying (Ne(t), ρ(t)) and prevalence coupling α1."
+
+[segments]
+PB2 = { length_nt = 2280, genes = ["PB2"], fasta = "sequences_PB2.fasta", tree = "tree_PB2.nwk" }
+HA = { length_nt = 1701, genes = ["HA"], fasta = "sequences_HA.fasta", tree = "tree_HA.nwk" }
+NP = { length_nt = 1497, genes = ["NP"], fasta = "sequences_NP.fasta", tree = "tree_NP.nwk" }
+NA = { length_nt = 1410, genes = ["NA"], fasta = "sequences_NA.fasta", tree = "tree_NA.nwk" }
+
+[deme_counts]
+human = 73
+
+[files]
+tree = "tree.nwk"
+tree_PB2 = "tree_PB2.nwk"
+tree_HA = "tree_HA.nwk"
+tree_NP = "tree_NP.nwk"
+tree_NA = "tree_NA.nwk"
+tips = "tips.csv"
+sequences = "sequences.fasta"
+sequences_PB2 = "sequences_PB2.fasta"
+sequences_HA = "sequences_HA.fasta"
+sequences_NP = "sequences_NP.fasta"
+sequences_NA = "sequences_NA.fasta"

@@ -4,9 +4,9 @@ using PhyloBenchmarks
 @testset "PhyloBenchmarks.jl Catalog, Schema & Provenance Suite" begin
     @testset "1. Master Catalog & Filtering" begin
         all_ds = list_datasets()
-        @test length(all_ds) == 33
+        @test length(all_ds) == 34
         ids = dataset_ids()
-        @test length(ids) == length(unique(ids)) == 33
+        @test length(ids) == length(unique(ids)) == 34
 
         # Category and attribute filters
         zoon = list_datasets(category = "zoonotic_spillover")
@@ -20,9 +20,10 @@ using PhyloBenchmarks
         ])
 
         seq_ds = list_datasets(has_sequences = true)
-        @test length(seq_ds) == 12
+        @test length(seq_ds) == 13
         for expected_id in (
             "ebola-makona-100-dudas2017",
+            "influenza-h3n2-ny-4seg-holmes2005",
             "lassa-mastomys-human-andersen2015",
             "lassa-sle-paired-ls-andersen2015",
             "mers-cov-camel-human-dudas2018",
@@ -42,7 +43,7 @@ using PhyloBenchmarks
     @testset "2. SHA-256 Integrity Verification" begin
         chk = verify_checksums()
         @test chk.ok
-        @test chk.n_datasets == 33
+        @test chk.n_datasets == 34
         @test chk.n_files >= 160
         @test isempty(chk.failures)
     end
