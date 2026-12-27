@@ -1,0 +1,4 @@
+section,label,wall_s,min_ess,med_ess,min_ess_per_s,med_ess_per_s,rhat_max
+catalyst_mcmc,ODESCAdjoint_NUTS,22.95,703.9,1166.5,30.67,50.83,NaN
+catalyst_mcmc,Classic_MH,2.31,28.7,363.9,12.43,157.54,NaN
+ebola_joint_topo,Tuned_2Chain_NUTS_Topo,97.78,62.9,607.0,0.64,6.21,1.0584
