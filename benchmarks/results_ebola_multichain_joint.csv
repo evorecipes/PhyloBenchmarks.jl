@@ -1,0 +1,4 @@
+regime,chains,post_draws,wall_s,R0_mean,R0_sd,R0_ess,R0_rhat,cv2_mean,cv2_sd,cv2_ess,cv2_rhat,p_cv2_lt1,corr_R0_cv2,log10N_mean,H_mean,mean_logjoint
+StrictClock_FixedMCC_3Chain,3,1650,336.6,1.2385,0.0570,1075.1,1.0017,0.6270,0.4031,1080.1,1.0009,0.852,0.985,4.241,1.6802,-30329.2
+StrictClock_JointTopo_2Chain,2,1300,15.6,1.2493,0.0446,26.6,1.0554,0.6611,0.3022,27.6,1.0580,0.848,0.973,4.254,1.6668,-30319.3
+UCLN_303dim_FixedMCC,1,350,28.6,1.2125,0.0446,4.2,NaN,0.4685,0.3118,5.0,NaN,0.923,0.977,4.267,1.7003,-29004.1
