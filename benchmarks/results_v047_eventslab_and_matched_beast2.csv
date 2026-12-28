@@ -1,0 +1,6 @@
+benchmark,wall_s,med_ess,min_ess,med_ess_s,min_ess_s
+"B1: Lassa Fixed NUTS (v0.4.7)",37.87,84.4,8.4,2.230,0.221
+"B2: Ebola Sky Fixed NUTS (v0.4.7)",11.55,121.0,59.0,10.482,5.106
+"J2: Lassa Joint NUTS (v0.4.7)",8.24,9.1,1.5,1.106,0.178
+"J3: Ebola Sky Joint NUTS (v0.4.7)",11.96,118.6,2.5,9.921,0.206
+"BEAST 2.7.7 UCLN 160k (matched)",153.36,388.5,7.1,2.533,0.046
