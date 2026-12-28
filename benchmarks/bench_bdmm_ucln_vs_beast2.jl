@@ -379,7 +379,7 @@ function main()
     # 3. PhyloInference NCP NUTS (ncp_branch_rates = true) & Centered NUTS (ncp_branch_rates = false)
     function run_pi_ucln(use_ncp::Bool, n_iter::Int, burnin::Int, seed::Int)
         dag = build_la_ucln_dag()
-        op = NUTSOperator(max_depth = 4, step_size = 0.01, target_accept = 0.85,
+        op = NUTSOperator(max_depth = 6, step_size = 0.01, target_accept = 0.85,
                           adapt_mass = true, dense_core = true, ncp_branch_rates = use_ncp, weight = 20.0)
         t_el = @elapsed post = sample_mcmc(dag; operators = [op], n_iter = n_iter, burnin = burnin, thin = 1, rng = MersenneTwister(seed))
         tr_map = Dict(
@@ -395,8 +395,8 @@ function main()
         return t_el, tr_map
     end
 
-    t_ncp, tr_ncp = run_pi_ucln(true, 450, 120, 101)
-    t_cen, tr_cen = run_pi_ucln(false, 450, 120, 101)
+    t_ncp, tr_ncp = run_pi_ucln(true, 750, 250, 101)
+    t_cen, tr_cen = run_pi_ucln(false, 750, 250, 101)
 
     function summarize(label, wall_s, tr_map)
         ess_d = Dict(k => safe_ess(tr_map[k]) for k in keys_all)
@@ -449,17 +449,17 @@ function main()
     end
 
     dag_abm0 = build_la_abm_dag()
-    op_abm = NUTSOperator(max_depth = 4, step_size = 0.01, target_accept = 0.85,
+    op_abm = NUTSOperator(max_depth = 6, step_size = 0.01, target_accept = 0.85,
                           adapt_mass = true, dense_core = true, ncp_branch_rates = true, weight = 20.0)
     # Warmup
     sample_mcmc(deepcopy(dag_abm0); operators = [deepcopy(op_abm)], n_iter = 4, burnin = 2, rng = MersenneTwister(1))
     t_abm_par = @elapsed posts_abm = sample_mcmc(
-        dag_abm0; operators = [op_abm], n_iter = 400, burnin = 120, thin = 1,
+        dag_abm0; operators = [op_abm], n_iter = 800, burnin = 300, thin = 1,
         n_chains = 2, parallel = true, chain_seeds = [301, 302],
         init_fn = (d, c, _) -> set_value!(d, :sigma, c == 1 ? 0.08 : 0.25)
     )
     ms_abm = multi_chain_summary(posts_abm)
-    @printf("  2-Chain Parallel ABMClock NCP NUTS (%d threads, 560 pooled draws) in %.1fs:\n", Threads.nthreads(), t_abm_par)
+    @printf("  2-Chain Parallel ABMClock NCP NUTS (%d threads, 1,000 pooled draws) in %.1fs:\n", Threads.nthreads(), t_abm_par)
     for k in (:root_r, :sigma, :lam_h, :lam_r, Symbol("tree.root_height"))
         s = ms_abm[k]
         @printf("    %-18s = %.4g ± %.3g | ESS = %4.0f | Rhat = %.4f\n", string(k), s.mean, s.sd, s.ess, s.rhat)
@@ -505,7 +505,7 @@ function main()
         end
 
         println(io, "\n## 3. Thorne–Kishino `AutocorrelatedBMClockPrior` + 2-Deme MTBD (221 Dims, 2-Chain Parallel NCP NUTS)\n")
-        @printf(io, "Wall time (2 parallel chains on %d threads, 560 pooled draws): **%.1fs**.\n\n", Threads.nthreads(), t_abm_par)
+        @printf(io, "Wall time (2 parallel chains on %d threads, 1,000 pooled draws): **%.1fs**.\n\n", Threads.nthreads(), t_abm_par)
         println(io, "| Parameter | Pooled Mean ± SD | Pooled ESS | Split \$\\hat{R}\$ |")
         println(io, "|---|---|---:|---:|")
         for k in (:root_r, :sigma, :lam_h, :lam_r, Symbol("tree.root_height"))

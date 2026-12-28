@@ -1,4 +1,4 @@
 engine,wall_s,min_ess,med_ess,min_ess_per_s,med_ess_per_s,sd_r_mean,sd_r_ess,mean_r_mean,mean_r_ess,H_mean,H_ess
-"BEAST 2.7.7 BDMM-Prime + UCLN",49.15,3.5,79.2,0.070,1.612,0.0040,4.1,9.654409e-04,5.9,124.29,3.5
-"PhyloInference Centered NUTS",225.04,5.3,50.8,0.023,0.226,0.2207,5.3,1.268217e-03,11.3,86.96,10.8
-"PhyloInference NCP NUTS (v0.5.7)",243.86,7.8,53.9,0.032,0.221,0.2072,7.8,1.239289e-03,19.3,93.38,17.4
+"BEAST 2.7.7 BDMM-Prime + UCLN",26.66,3.5,79.2,0.130,2.971,0.0040,4.1,9.654409e-04,5.9,124.29,3.5
+"PhyloInference Centered NUTS",95.45,10.1,160.5,0.106,1.681,0.2849,11.6,1.411708e-03,10.1,82.65,17.5
+"PhyloInference NCP NUTS (v0.5.7)",104.30,27.8,328.8,0.266,3.153,0.2731,27.8,1.392174e-03,40.6,84.05,65.7
